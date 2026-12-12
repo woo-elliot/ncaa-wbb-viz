@@ -114,7 +114,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <div>
    <p class="by">By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
    <h1>Women's college basketball left 27.5 million seats empty last season</h1>
-   <p class="dek">The typical 2025–26 game filled 17% of its arena. Yet UConn and Iowa sold out nearly every night, so the demand exists. Each ring is one Division I home arena, sized by its seats. The orange core is the average crowd.</p>
+   <p class="dek">The typical 2025–26 game filled 17% of its arena. Yet UConn and Iowa filled their arenas nearly every night, so people clearly want to watch. Each ring is one Division I home arena, sized by its seats. The orange core is the average crowd.</p>
    <div class="figs">
     <div class="fig"><b>27.5M of 36.4M</b><span>seats went unsold across 4,993 home games with reported attendance</span></div>
     <div class="fig"><b>17%</b><span>how full the typical (median) game was</span></div>
@@ -132,7 +132,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
  <div class="wrap">
   <div class="dechead">
    <h2>What is your arena leaving on the table?</h2>
-   <p>Pick a school to see how full its arena was in 2025–26 and what two decisions would be worth.</p>
+   <p>Pick a school. You'll see how full its arena was last season and roughly what two changes would add.</p>
    <label for="pick">School</label>
    <select id="pick"></select>
   </div>
@@ -154,7 +154,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
    <div class="bars" id="top"></div>
   </div>
   <div id="emptiest">
-   <h2>The most empty seats are in big arenas that power schools can't fill</h2>
+   <h2>The most empty seats are at big-conference schools with arenas far too big for their crowds</h2>
    <p>Total unsold seats over the season. Syracuse plays in a 35,446-seat dome.</p>
    <div class="bars" id="empty"></div>
   </div>
@@ -163,7 +163,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 <section class="band" id="conferences">
  <div class="wrap">
-  <h2>Every conference, every arena: the SEC and Big Ten fill the most, but even they leave over half their seats empty</h2>
+  <h2>The SEC and Big Ten fill the most seats, and even they leave more than half empty</h2>
   <p>Same rings, grouped by 2025–26 conference and drawn to one scale. Conferences are ordered by total seats, and the percentage is the average share of seats filled.</p>
   <div class="grid" id="grid"></div>
   <details class="data"><summary>Show all 345 arenas as a table</summary>
@@ -181,7 +181,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
  <div class="wrap two">
   <div>
    <h2>Sunday looks like the best day to play. It isn't.</h2>
-   <p>Across all 2025–26 games, Sunday's median crowd is twice Saturday's. That's because big programs play on Sundays more often. Compare each team with its own typical crowd and Saturday comes out on top: a textbook case of Simpson's paradox.</p>
+   <p>Across all 2025–26 games, Sunday's median crowd is twice Saturday's. That's because big programs play on Sundays more often. Compare each team with its own typical crowd and Saturday wins. Statisticians call this Simpson's paradox, and it nearly sent my recommendation the wrong way.</p>
   </div>
   <div class="two" style="gap:28px">
    <div><h3>All games: median crowd</h3><div class="bars" id="dowraw"></div></div>
@@ -192,19 +192,19 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 <section class="band" id="playbook">
  <div class="wrap">
-  <h2>The playbook: three moves the data supports</h2>
+  <h2>Three things I'd try</h2>
   <div class="moves">
-   <div><h3>Schedule for Saturday</h3><p>Against a team's own typical crowd, Saturday games draw 7% more and Tuesday games 9% less. Moving weeknight games to weekends is the cheapest attendance gain available.</p></div>
-   <div><h3>Right-size the room</h3><p>Syracuse sells 9% of a 35,446-seat dome, and Pittsburgh sells 6% of 12,508. A curtained upper bowl or a smaller campus gym turns a 9%-full arena into a loud, nearly full one.</p></div>
-   <div><h3>Build the home base while the star is there</h3><p>Iowa's road draw faded after Caitlin Clark left, but Carver-Hawkeye has stayed full (14,996 a game). The home crowd she built has outlasted her.</p></div>
+   <div><h3>Schedule for Saturday</h3><p>The same team draws about 10% more on a Saturday than on a Monday through Thursday. Moving a weeknight game is mostly a scheduling choice, not a spending one.</p></div>
+   <div><h3>Right-size the room</h3><p>Syracuse sells 9% of a 35,446-seat dome, and Pittsburgh sells 6% of 12,508. Curtaining off the upper deck or moving to a smaller gym won't add fans, but it makes the same crowd look and sound like a real crowd.</p></div>
+   <div><h3>Build the home crowd while you have a star</h3><p>Iowa's road crowds faded after Caitlin Clark left. Its home arena is still full, at 14,996 a game. The fans who started coming in her years kept coming.</p></div>
   </div>
-  <p class="purdue"><b>Closer to home:</b> Purdue's Mackey Arena averaged 5,125 fans for 14,804 seats in 2025–26: 35% full, 65th of 345 arenas, with 165,000 seats unsold over the season.</p>
+  <p class="purdue"><b>And Purdue?</b> Mackey Arena averaged 5,125 fans for 14,804 seats in 2025–26. That's 35% full, 65th of 345 arenas, and about 165,000 empty seats over the season. There's a lot of room to grow.</p>
  </div>
 </section>
 
 <footer class="band foot">
  <div class="wrap">
-  <a class="next" href="../last-march/" style="--c:#ffcd00"><small>Next story</small><b>The Last March: did Iowa's crowds outlast Caitlin Clark? →</b></a>
+  <a class="next" href="../last-march/" style="--c:#ffcd00"><small>Next story</small><b>The Last March. What happened to Iowa's crowds after Caitlin Clark left? →</b></a>
   <p><b>Method.</b> NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse). 2025–26 regular-season home games with reported attendance, excluding neutral sites. Capacity is each venue's largest listed capacity, since ESPN stopped listing capacity after 2022–23. A game's fill is capped at 100%. Attendance is as reported by schools, and reporting practices vary. Arenas shown host five or more home games, and each team appears once, at its main arena.</p>
  </div>
 </footer>

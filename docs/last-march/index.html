@@ -111,12 +111,12 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <div>
   <p class="by">By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
   <h1>Two years after Caitlin Clark, Iowa's road crowds fell by half. Its home crowd never left.</h1>
-  <p class="dek">In 2023–24, Clark's final season, 10 of Iowa's 11 road arenas were at least 98% full. In 2025–26, Iowa returned to nine of the same arenas. Each ribbon below is one road trip: its width is the crowd.</p>
+  <p class="dek">In 2023–24, Clark's final season, 10 of Iowa's 11 road arenas were at least 98% full. In 2025–26, Iowa returned to nine of the same arenas. Each ribbon below is one road trip, and the wider it is, the bigger the crowd.</p>
   </div>
   <div class="figs">
    <div class="fig"><b>113,438 <span class="arrow">→</span> 60,808</b><span>fans at the same nine road arenas, 2023–24 vs 2025–26 (−46%)</span></div>
    <div class="fig"><b>14,998 <span class="arrow">→</span> 14,996</b><span>Iowa's average home crowd. Carver-Hawkeye seats 15,056: full both seasons</span></div>
-   <div class="fig"><b>−4%</b><span>change in those nine hosts' own usual crowds over the same two years: the drop is Iowa's, not the sport's</span></div>
+   <div class="fig"><b>−4%</b><span>change in those nine hosts' own usual crowds over the same two years. The drop is about Iowa, not the sport.</span></div>
   </div>
   </div>
   <div id="map" aria-label="Flow map of Iowa road crowds">
@@ -126,7 +126,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <div class="legend">
    <span><i class="sw g"></i>2023–24 crowd, Clark's final season</span>
    <span><i class="sw b"></i>2025–26 crowd, same arena</span>
-   <span>Ribbon width = fans in the building. Gold left showing = fans who stopped coming.</span>
+   <span>Where gold still shows, those are fans who stopped coming.</span>
    <button id="replay" type="button" class="replay">Replay the map</button>
   </div>
  </div>
@@ -134,7 +134,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 <section class="band" id="arenas">
  <div class="wrap">
-  <h2>Arena by arena: at Purdue and Maryland, Iowa now draws below the host's usual crowd</h2>
+  <h2>At Purdue and Maryland, an Iowa game now draws fewer fans than a normal home game</h2>
   <p>Each row runs from the 2023–24 crowd when Iowa visited (gold dot) to the 2025–26 crowd (plain dot). The grey tick is the host's typical home crowd in 2025–26: its median, excluding the Iowa game.</p>
   <div class="axis" aria-hidden="true"><div></div><div><span>0</span><span>5,000</span><span>10,000</span><span>15,000</span><span>20,000</span></div><div></div></div>
   <div class="rows" id="rows"></div>
@@ -145,12 +145,12 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <section class="band" id="afterglow">
  <div class="wrap two">
   <div id="homecard">
-   <h2>Iowa City kept the fans: every home game since 2023–24 has been full</h2>
+   <h2>Back home, Iowa hasn't had an empty seat to speak of since 2023–24</h2>
    <p>Average regular-season home crowd by season. The dashed line is Carver-Hawkeye Arena's 15,056 seats.</p>
    <div class="bars" id="home"></div>
   </div>
   <div id="liftcard">
-   <h2>On the road, the pull faded but stayed above the old normal</h2>
+   <h2>On the road, Iowa still draws more than most visitors, just not like it used to</h2>
    <p>Iowa's road crowds as a multiple of each host's typical crowd that season (median across Iowa's road games).</p>
    <div class="bars" id="lift"></div>
   </div>
@@ -164,18 +164,18 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 <section class="band" id="means">
  <div class="wrap">
-  <h2>What it means for athletic departments: a star's road draw is rented, the home crowd is owned</h2>
+  <h2>What I'd tell an athletic director</h2>
   <div class="moves">
-   <div><h3>Iowa kept about 8,800 fans a game</h3><p>Iowa's average home crowd grew from 6,163 in 2018–19 to 14,996 in 2025–26, and it has stayed full since Clark left. The investment that lasted was in its own building.</p></div>
-   <div><h3>The road bump went back to other schools</h3><p>When Iowa visited, hosts drew 2.95× their usual crowd in 2023–24 and 1.45× in 2025–26. That bump filled other schools' arenas and faded once Clark left.</p></div>
-   <div><h3>The decision</h3><p>When a program has a star, turn the surge into season tickets and home-game habits while it lasts. Road crowds won't stay, but a home fan base can.</p></div>
+   <div><h3>Iowa kept about 8,800 new fans a game</h3><p>Iowa averaged 6,163 fans at home in 2018–19. In 2025–26, with Clark gone, it averaged 14,996. Those fans stayed.</p></div>
+   <div><h3>The road crowds belonged to someone else</h3><p>When Iowa visited in 2023–24, hosts drew 2.95 times their usual crowd. By 2025–26 it was 1.45 times. Those tickets were sold by other schools, and that boost faded fast.</p></div>
+   <div><h3>So, if you have a star</h3><p>Spend the attention on your own building. Sell season tickets and make home games a habit while the star is still there. The road crowds will go back to normal. A home fan base can stay.</p></div>
   </div>
  </div>
 </section>
 
 <footer class="band foot">
  <div class="wrap">
-  <a class="next" href="../empty-seats/" style="--c:#e8590c"><small>Next story</small><b>27 Million Empty Seats: how full is every Division I arena? →</b></a>
+  <a class="next" href="../empty-seats/" style="--c:#e8590c"><small>Next story</small><b>27 Million Empty Seats. If Iowa can fill its arena, why can't everyone else? →</b></a>
   <p><b>Method.</b> Attendance as reported in ESPN game records (NCAA Women's Basketball Data Files 2026, via SportsDataverse). Regular-season games only, excluding neutral-site games. A host's "typical crowd" is the median attendance of its home games that season, excluding the Iowa game. Ohio State and Minnesota were not on Iowa's 2025–26 road schedule, so they show 2023–24 only. 2020–21 attendance was limited by COVID-19.</p>
   <p><b>Form.</b> After Charles Minard's 1869 map of Napoleon's Russian campaign, where the width of a band is the number of people: light for the advance, black for the retreat.</p>
  </div>
