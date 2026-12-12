@@ -158,7 +158,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="top" aria-label="Stories"><div><a class="home" href="../">Full court, empty seats</a><a href="../last-march/">The Last March</a><a href="../empty-seats/" aria-current="page">27 Million Empty Seats</a><a href="../methods/">Methods</a><button class="share" type="button">Copy link</button></div></nav>
+<nav class="top" aria-label="Stories"><div><a class="home" href="../">Full court, empty seats</a><a href="../last-march/">The Last March</a><a href="../empty-seats/" aria-current="page">27 Million Empty Seats</a><a href="../star-power/">After the Star</a><a href="../methods/">Methods</a><button class="share" type="button">Copy link</button></div></nav>
 <header class="band">
  <div class="wrap hero">
   <div>
@@ -246,7 +246,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <section class="band" id="conferences">
  <div class="wrap">
   <h2>The SEC and Big Ten fill the most seats, and even they leave more than half empty</h2>
-  <p>Same rings, grouped by 2025–26 conference and drawn to one scale. Conferences are ordered by total seats, and the percentage is the average share of seats filled.</p>
+  <p>Same rings, grouped by 2025–26 conference and drawn to one scale. Conferences are ordered by the seats in their arenas, and the percentage is the average share of seats filled.</p>
   <div class="grid" id="grid"></div>
   <details class="data"><summary>Show all 345 arenas as a table</summary>
    <p class="note">Select a column heading to sort.</p>
@@ -372,7 +372,7 @@ function drawGrid(D) {
 
 function drawBars(D) {
   const big = D.venues.filter(v => v.cap >= 5000).sort((a, b) => b.fill - a.fill).slice(0, 8);
-  document.getElementById('top').innerHTML = big.map(v => `<div class="bar"><div class="nm">${esc(v.team)}<small>${fmt(v.avg)} of ${fmt(v.cap)}</small></div><div class="t"><div class="f" style="width:${(v.fill * 100).toFixed(1)}%"></div></div><span class="v">${pctf(v.fill)}</span></div>`).join('');
+  document.getElementById('top').innerHTML = big.map(v => `<div class="bar"><div class="nm">${esc(v.team)}<small>${v.avg > v.cap ? `${fmt(v.avg)} a game, over its ${fmt(v.cap)} listed seats` : `${fmt(v.avg)} of ${fmt(v.cap)}`}</small></div><div class="t"><div class="f" style="width:${(v.fill * 100).toFixed(1)}%"></div></div><span class="v">${pctf(v.fill)}</span></div>`).join('');
   const em = D.venues.slice().sort((a, b) => b.empty - a.empty).slice(0, 8), mx = em[0].empty;
   document.getElementById('empty').innerHTML = em.map(v => `<div class="bar"><div class="nm">${esc(v.team)}<small>${pctf(v.fill)} of ${fmt(v.cap)} filled</small></div><div class="t" style="background:none"><div class="f g" style="width:${(v.empty / mx * 100).toFixed(1)}%"></div></div><span class="v">${shortM(v.empty)}</span></div>`).join('');
   const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -406,13 +406,15 @@ function drawDecide(D) {
   const show = () => {
     const v = D.venues.find(x => String(x.id) === sel.value);
     set('d-fill', pctf(v.fill));
-    set('d-fill-l', `of ${fmt(v.cap)} seats filled on average (${fmt(v.avg)} fans); ${rank.get(v.id)} of ${D.venues.length} arenas`);
-    set('d-empty', shortM(v.empty));
-    set('d-empty-l', `empty seats over ${v.n_all} home games`);
+    const rk = rank.get(v.id), ord = rk + ([, 'st', 'nd', 'rd'][(rk % 100 >> 3 ^ 1) && rk % 10] || 'th');
+    set('d-fill-l', `of ${fmt(v.cap)} seats filled on average (${fmt(v.avg)} fans). ${ord} of ${D.venues.length} arenas.`);
+    set('d-empty', v.empty < 1000 ? fmt(v.empty) : shortM(v.empty));
+    set('d-empty-l', v.n === v.n_all ? `empty seats over ${v.n} home games` : `empty seats over ${v.n} home games at ${v.venue}`);
     const r10 = x => Math.round(x / 10) * 10, wkCrowd = v.med * base;
     const per = r10(wkCrowd * E.adj), lo = r10(wkCrowd * E.lo), hi = r10(wkCrowd * E.hi);
-    set('d-sat', '+' + fmt(per));
-    set('d-sat-l', v.wk ? `fans per weeknight game moved to Saturday (likely range ${fmt(lo)}–${fmt(hi)}). ${v.team} played ${v.wk} of ${v.n_all} home games Monday–Thursday.` : `fans per game moved. ${v.team} played no Monday–Thursday home games.`);
+    const full = v.fill >= 0.95;
+    set('d-sat', full ? 'Already full' : '+' + fmt(per));
+    set('d-sat-l', full ? `${v.team} fills ${pctf(v.fill)} of its seats, so a better day can't add many more.` : v.wk ? `fans per weeknight game moved to Saturday (likely range ${fmt(lo)}–${fmt(hi)}). ${v.team} played ${v.wk} of ${v.n_all} home games Monday–Thursday.` : `fans per game moved. ${v.team} played no Monday–Thursday home games.`);
     const cf = confFill[v.conf], gap = Math.round((cf * v.cap - v.avg) / 10) * 10;
     set('d-conf', gap > 0 ? '+' + fmt(gap) : 'Already above');
     set('d-conf-l', gap > 0 ? `fans per game to reach the ${v.conf} average of ${pctf(cf)} full` : `the ${v.conf} average of ${pctf(cf)} full, by ${fmt(-gap)} fans a game`);

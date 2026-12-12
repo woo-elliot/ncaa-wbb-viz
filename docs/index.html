@@ -6,12 +6,12 @@
 <title>Full Court, Empty Seats</title>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Full court, empty seats">
-<meta property="og:description" content="Two data stories on NCAA women's basketball crowds by Elliot Woo: The Last March and 27 Million Empty Seats. Make two guesses, then see the data.">
+<meta property="og:description" content="Three data stories on NCAA women's basketball crowds by Elliot Woo: The Last March, 27 Million Empty Seats and After the Star. Make two guesses, then see the data.">
 <meta property="og:url" content="https://woo-elliot.github.io/ncaa-wbb-viz/">
 <meta property="og:image" content="https://woo-elliot.github.io/ncaa-wbb-viz/last-march/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Two data stories on NCAA women's basketball crowds by Elliot Woo: The Last March and 27 Million Empty Seats. Make two guesses, then see the data.">
+<meta name="description" content="Three data stories on NCAA women's basketball crowds by Elliot Woo: The Last March, 27 Million Empty Seats and After the Star. Make two guesses, then see the data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,7 @@ button[disabled]{opacity:.4;cursor:default}
 .ringwrap svg{display:block;width:120px;height:120px}
 .ring{fill:var(--seat);stroke:var(--seatedge)}
 .core{fill:var(--fan);transition:r .25s}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px}
 a.card{display:block;color:inherit;text-decoration:none;border-top:6px solid var(--c);padding-top:16px}
 a.card:hover h2,a.card:focus-visible h2{text-decoration:underline}
 a.card p{color:var(--mute)}
@@ -67,12 +67,12 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Stories"><div><a class="home" href="./">Full court, empty seats</a><a href="last-march/">The Last March</a><a href="empty-seats/">27 Million Empty Seats</a><a href="methods/">Methods</a><button class="share" type="button">Copy link</button></div></nav>
+<nav class="top" aria-label="Stories"><div><a class="home" href="./">Full court, empty seats</a><a href="last-march/">The Last March</a><a href="empty-seats/">27 Million Empty Seats</a><a href="star-power/">After the Star</a><a href="methods/">Methods</a><button class="share" type="button">Copy link</button></div></nav>
 <main>
  <h1>Full court, empty seats</h1>
- <p class="by">Two data stories on women's college basketball crowds · By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
+ <p class="by">Three data stories on women's college basketball crowds · By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
 
- <p class="intro" style="max-width:62ch;font-size:19px;margin:0 0 30px">This started with one question. When Caitlin Clark left Iowa, did the crowds leave too? The answer was half yes, half no, and it led me to a bigger question about every empty seat in the sport. The two stories meet at nine arenas that were 96% full when Iowa came to town and 39% full on a normal night. Before you see what I found, take two guesses.</p>
+ <p class="intro" style="max-width:62ch;font-size:19px;margin:0 0 30px">This started with one question. When Caitlin Clark left Iowa, did the crowds leave too? The answer was half yes, half no, and it led me to a bigger question about every empty seat in the sport. The first two stories meet at nine arenas that were 96% full when Iowa came to town and 39% full on a normal night. Before you see what I found, take two guesses.</p>
  <h2 style="margin-bottom:18px">Two guesses first</h2>
  <div class="games">
   <section class="game" style="--c:var(--gold)" aria-labelledby="g1h">
@@ -111,8 +111,13 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
    <p>Every Division I arena, drawn by how full it was last season. The typical game was 17% full. A handful of schools fill their arenas, and Sunday is not the best day to play, even though it looks that way.</p>
    <span>Open the arenas →</span>
   </a>
+  <a class="card" href="star-power/" style="--c:#f2f2f2">
+   <h2>After the Star</h2>
+   <p>Was Iowa a one-off? I followed every team whose top scorer averaged 21 or more points into the next season. When she left, the typical home crowd fell 12% against the sport's trend. When she came back, it grew 9%.</p>
+   <span>Open the rings →</span>
+  </a>
  </div>
- <footer>Data: NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse), provided for Purdue Love Data Week. <a href="https://github.com/woo-elliot/ncaa-wbb-viz" style="color:inherit">Analysis code on GitHub</a>.</footer>
+ <footer>Data: NCAA Women's Basketball Data Files 2026 (ESPN game and player records via SportsDataverse), provided for Purdue Love Data Week. <a href="https://github.com/woo-elliot/ncaa-wbb-viz" style="color:inherit">Analysis code on GitHub</a>.</footer>
 </main>
 <script>
 {

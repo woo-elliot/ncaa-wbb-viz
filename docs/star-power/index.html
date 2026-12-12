@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Star</title>
+<meta name="description" content="What happens to a women's college basketball team's crowds when its top scorer leaves? Every 21-point scorer from 2021–22 to 2024–25, followed into the next season.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="After the Star">
+<meta property="og:description" content="Lose a 21-point scorer and you lose about one home fan in eight. Every star from 2021–22 to 2024–25, followed into the next season.">
+<meta property="og:url" content="https://woo-elliot.github.io/ncaa-wbb-viz/star-power/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--ink:#f2f2f2;--mute:#a8a8a8;--seat:#2c2c2c;--seatedge:#6a6a6a;--rule:#333;--fan:#ff7a2e;--gold:#ffcd00}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{text-wrap:balance}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3.4vw,38px);max-width:30ch}
+h3{font-size:20px}
+p{max-width:68ch;margin:.6em 0}
+.by{font-size:14px;color:var(--mute);margin:0 0 14px}
+.dek{font-size:18px;color:var(--mute);margin-top:14px}
+.lead{color:var(--mute);font-size:18px;max-width:64ch}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 48px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.big figure{margin:0;text-align:center}
+.big svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.big figcaption{color:var(--mute);font-size:15px;line-height:1.3;margin-top:6px}
+.big figcaption b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--ink);margin-bottom:4px}
+.big figcaption b.o{color:var(--fan)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px 40px;margin-top:26px;border-top:2px solid var(--ink);padding-top:16px;max-width:980px}
+.fig b{display:block;font:700 clamp(34px,4.4vw,50px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.fig b.o{color:var(--fan)}
+.fig span{color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute)}
+nav.top{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+nav.top div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:52px}
+nav.top a{color:var(--mute);text-decoration:none;font:600 15px Barlow,sans-serif;padding:12px 0;border-bottom:2px solid transparent}
+nav.top a.home{color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.top a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.top a:hover,nav.top a:focus-visible{color:var(--ink)}
+@media(min-width:900px){nav.top{position:sticky;top:0}}
+nav.top .share{font:600 14px Barlow,sans-serif;min-height:36px;padding:0 12px;border-radius:6px;border:1.5px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
+nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){nav.top a.home{flex-basis:100%;padding-bottom:2px}nav.top .share{display:none}nav.top div{gap:0 18px}}
+
+/* ghost rings */
+.gkey{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:15px;color:var(--mute);margin:18px 0 4px}
+.gkey svg{vertical-align:middle;margin-right:8px}
+.replay{font:600 14px Barlow,sans-serif;min-height:36px;padding:0 14px;border-radius:6px;border:1.5px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer;margin-left:auto}
+.replay:focus-visible{outline:3px solid var(--fan);outline-offset:2px}
+.groups{display:grid;grid-template-columns:minmax(0,37fr) minmax(0,22fr);gap:28px 44px;margin-top:18px}
+@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}}
+.grp h3{border-top:2px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.grp h3 span{font:600 15px Barlow,sans-serif;color:var(--mute)}
+.grp>p{font-size:14px;color:var(--mute);margin:4px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px 6px;margin-top:14px}
+.cell{text-align:center;position:relative;border-radius:8px;padding:2px 0 4px;outline:none;cursor:default}
+.cell:focus-visible{box-shadow:0 0 0 3px var(--fan)}
+.cell:hover{background:#1b1b1b}
+.cell svg{display:block;margin:0 auto;width:84px;height:84px;overflow:visible}
+.cell .trk{fill:var(--seat)}
+.cell .arc{fill:var(--fan)}
+.cell .arc2{fill:var(--ink)}
+.cell .tick{stroke:var(--mute);stroke-width:1.5}
+.cell.cc .cc{fill:none;stroke:var(--gold);stroke-width:1.5}
+.cell .nm{font-weight:600;font-size:13px;line-height:1.15;margin-top:2px}
+.cell .tm{font-size:12px;color:var(--mute);line-height:1.2}
+.cell .pc{font:700 17px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.cell .pc.dn{color:var(--fan)}
+@media(max-width:600px){.cells{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 2px}.cell svg{width:64px;height:64px}.cell .nm{font-size:12px}.cell .tm{font-size:11px}}
+.cc-note{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin-top:22px;max-width:70ch}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 4px 18px rgba(0,0,0,.4);padding:10px 12px;font-size:14px;line-height:1.4;min-width:220px;max-width:270px;border-radius:6px;opacity:0;transition:opacity .12s;z-index:6}
+.tip strong{display:block;font-size:15px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .m{color:var(--mute)}
+
+/* scissors */
+.sc-wrap{position:relative;max-width:980px;margin-top:20px}
+#sc{display:block;width:100%;height:auto;overflow:visible}
+#sc .grid line{stroke:var(--rule)}
+#sc .zero{stroke:var(--mute);stroke-width:1}
+#sc .ax text{fill:var(--mute);font:500 13px Barlow,sans-serif}
+#sc .band{opacity:.18}
+#sc .ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+#sc .pt{stroke:var(--bg);stroke-width:2}
+#sc .lab{font:700 16px "Barlow Condensed",sans-serif}
+#sc .wedge{fill:url(#hatch)}
+#sc .wl{fill:var(--ink);font:600 14px Barlow,sans-serif}
+#sc .hit{fill:transparent;cursor:default}
+
+/* road arrows */
+.road{display:grid;gap:8px;margin-top:20px;max-width:900px}
+.rr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 9.5em;gap:14px;align-items:center;font-size:14px}
+.rr .nm{font-weight:600;line-height:1.15}.rr .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.rr svg{display:block;width:100%;height:22px;overflow:visible}
+.rr .v{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
+.rr .v b{color:var(--ink)}
+.rr.axis{color:var(--mute);font-size:12px}
+@media(max-width:600px){.rr{grid-template-columns:minmax(0,1fr) 8.5em}.rr svg{grid-column:1/-1;grid-row:2}.rr.axis .nm{display:none}}
+
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 32px;margin-top:18px}
+.moves h3{border-top:2px solid var(--fan);padding-top:10px}
+.limits{columns:2 320px;column-gap:44px;margin-top:12px}
+.limits p{break-inside:avoid;margin-top:0;font-size:15px;color:var(--mute)}
+.limits b{color:var(--ink)}
+details.data{margin-top:28px}details.data summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto;max-height:70vh;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 9px;border-bottom:1px solid var(--rule)}th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+th{color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--bg)}
+.next{display:block;border-top:6px solid var(--c);padding-top:14px;margin-bottom:28px;color:var(--ink);text-decoration:none;max-width:560px}
+.next small{display:block;color:var(--mute);font-size:14px}
+.next b{font:700 clamp(24px,3vw,32px)/1.1 "Barlow Condensed",sans-serif}
+.next:hover b,.next:focus-visible b{text-decoration:underline}
+.foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+.foot p{max-width:90ch}
+.foot a{color:inherit}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Stories"><div><a class="home" href="../">Full court, empty seats</a><a href="../last-march/">The Last March</a><a href="../empty-seats/">27 Million Empty Seats</a><a href="../star-power/" aria-current="page">After the Star</a><a href="../methods/">Methods</a><button class="share" type="button">Copy link</button></div></nav>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+  <p class="by">By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
+  <h1>Lose a 21-point scorer and you lose about one home fan in eight</h1>
+  <p class="dek">After The Last March, I wanted to know if Iowa was a one-off. So I followed every team whose top scorer averaged 21 or more points, from 2021–22 through 2024–25, into the next season. When she left, crowds usually shrank. When she came back, they usually grew.</p>
+  <div class="figs">
+   <div class="fig"><b class="o" id="f-left">−12%</b><span>the typical change in home crowd the season after a 21-point scorer left, compared with the sport's overall trend</span></div>
+   <div class="fig"><b id="f-stay">+9%</b><span>the typical change when she came back for another season</span></div>
+   <div class="fig"><b id="f-fell">7 in 10</b><span>teams that lost her drew fewer fans than the trend the next year. When she stayed, it was 4 in 10.</span></div>
+  </div>
+  </div>
+  <div class="big" aria-hidden="true">
+   <figure><svg id="bg-left" viewBox="-110 -110 220 220"></svg><figcaption><b class="o" id="bg-left-v"></b>The typical team after its star left</figcaption></figure>
+   <figure><svg id="bg-stay" viewBox="-110 -110 220 220"></svg><figcaption><b id="bg-stay-v"></b>The typical team when she came back</figcaption></figure>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="ghosts" aria-labelledby="gh-h">
+ <div class="wrap">
+  <h2 id="gh-h"><span id="n-big">57</span> stars, one ring each</h2>
+  <p class="lead">Each ring is one team's home crowd the season after its star averaged 21 or more points. A full orange ring means the same crowd as her big season. The gap is the fans who didn't come back. Growth keeps going around as a white outer lap. Every number takes out the sport-wide growth that lifted almost every arena.</p>
+  <div class="gkey" aria-hidden="true">
+   <span><svg width="30" height="30" viewBox="-15 -15 30 30"><path id="k1"/></svg>Lost about a quarter of its crowd</span>
+   <span><svg width="30" height="30" viewBox="-15 -15 30 30"><path id="k2"/></svg>Grew about a third</span>
+   <button class="replay" type="button" id="replay">Replay</button>
+  </div>
+  <div class="groups">
+   <div class="grp"><h3>She didn't play there the next season <span id="n-left"></span></h3><p>Graduated, turned pro, transferred or was injured. Sorted from the biggest drop.</p><div class="cells" id="c-left"></div></div>
+   <div class="grp"><h3>She came back <span id="n-stay"></span></h3><p>Sorted from the biggest drop.</p><div class="cells" id="c-stay"></div></div>
+  </div>
+  <p class="cc-note" id="cc-note"></p>
+  <div class="tip" id="tip" role="presentation"></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="sc-h">
+ <div class="wrap">
+  <h2 id="sc-h">The bigger the star, the wider the gap</h2>
+  <p class="lead">This chart uses every team's top scorer, <span id="n-all">1,436</span> team-seasons, not just the stars. When a 12-point scorer leaves, crowds barely notice. Past about 16 points a game the two lines split, and above 22 they're far apart.</p>
+  <div class="sc-wrap"><svg id="sc" role="img" aria-labelledby="sc-desc"><desc id="sc-desc"></desc></svg><div class="tip" id="tip2"></div></div>
+  <p class="note">Each point is the median team in that scoring band. Shaded bands are the middle 80% of bootstrap resamples. Change is the next season's median home crowd, compared with the sport's overall trend that year. The top band has only 14 stars who came back, so its +27% is noisy. That the gap opens up is solid, but its exact size at the top isn't.</p>
+  <p id="sc-model"></p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="rd-h">
+ <div class="wrap">
+  <h2 id="rd-h">Her road crowd leaves with her</h2>
+  <p class="lead" id="rd-lead"></p>
+  <div class="road" id="road"></div>
+  <p class="note">Road draw is the average number of extra fans at a team's road games: the crowd minus the host's usual crowd at its other home games that season. Shown for the departing stars whose teams drew at least 800 extra fans on the road.</p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="mv-h">
+ <div class="wrap">
+  <h2 id="mv-h">What I'd tell an athletic director</h2>
+  <div class="moves">
+   <div><h3>Plan for the drop</h3><p>If your star is in her last season, budget for about one fan in eight fewer the next year than the sport's trend would give you. Sell multi-season packages while she's still on the floor, so the new fans are already locked in when she's gone.</p></div>
+   <div><h3>Sell the program, not only the player</h3><p>Paige Bueckers played her last UConn season in 2024–25. The next season UConn still brought about 3,980 extra fans to each road game, down from 4,547 but still the most in the sport. Fans who come for the program don't leave when one player does.</p></div>
+   <div><h3>Book stars while they're here</h3><p>A visiting star fills your seats too. Schedule home dates against teams whose top scorer still has eligibility left, not the year after she graduates.</p></div>
+   <div><h3>Keeping her is worth something</h3><p>When a 21-point scorer came back, the typical home crowd grew about 9% faster than the sport. That's a number worth having in the room when a school talks about NIL and retention.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="lm-h">
+ <div class="wrap">
+  <h2 id="lm-h">What this can't tell you</h2>
+  <div class="limits">
+   <p><b>Why she left.</b> The data shows who played, not why. "Didn't play there the next season" covers graduating, going pro, transferring and injuries alike.</p>
+   <p><b>Star or team?</b> Losing a top scorer usually means losing games too. Some of the drop is probably the team getting worse, not fans missing one player. For an athletic director it's the same empty seat.</p>
+   <p><b>A small group.</b> Only <span id="n-big2">57</span> team-seasons had a 21-point scorer. The 95% range for the stay-or-leave gap among them is wide, from <span id="gap-ci"></span> points. The pattern across all 1,436 top scorers is the steadier evidence.</p>
+   <p><b>Sellouts hide drops.</b> An arena that's full both years can't show a fall. Iowa is the clearest case, which is why the road numbers matter.</p>
+  </div>
+  <details class="data"><summary><span>Show the data for all <span id="n-big3">57</span> stars</span></summary><div class="scroll"><table id="tbl"><thead><tr><th>Player</th><th>Team</th><th>Season</th><th>Points a game</th><th>Came back?</th><th>Home crowd</th><th>Next season</th><th>Change vs trend</th></tr></thead><tbody></tbody></table></div></details>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <a class="next" href="../empty-seats/" style="--c:var(--fan)"><small>Next story</small><b>27 Million Empty Seats. Stars bring crowds for a while. Most arenas still sit three-quarters empty. →</b></a>
+  <p><b>Method.</b> NCAA Women's Basketball Data Files 2026 (ESPN game and player box scores via SportsDataverse). A team's star is its top scorer by points per game, with at least 15 games played. She "came back" if she played at least one game for the same team the next season. Home crowd is the median reported attendance at regular-season home games, excluding neutral sites, for teams with five or more home games. Change is the log change in that median from her season to the next, minus the median log change of all teams that year, shown as a percent. Seasons 2021–22 through 2024–25, each followed into the next. <a href="../methods/">Full methods</a> · <a href="https://github.com/woo-elliot/ncaa-wbb-viz">code</a>.</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const fmt = d3.format(','), sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(Math.round(v * 100)) + '%';
+const sgnN = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(Math.round(v)));
+const season = s => `${s - 1}–${String(s).slice(2)}`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+function tipFor(box, ev, build) {
+  box.replaceChildren(); build((tag, txt, cls) => { const e = document.createElement(tag); e.textContent = txt; if (cls) e.className = cls; box.append(e); return e; },
+    (a, b) => { const r = document.createElement('div'); r.className = 'r'; const x = document.createElement('span'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; r.append(x, y); box.append(r); });
+  const host = box.parentElement.getBoundingClientRect(), tw = 280;
+  let x, y;
+  if (ev.clientX != null && ev.type !== 'focus') { x = ev.clientX - host.left + 14; y = ev.clientY - host.top + 14; }
+  else { const r = ev.target.getBoundingClientRect(); x = r.left - host.left + r.width / 2; y = r.bottom - host.top + 6; }
+  if (x + tw > host.width) x = Math.max(0, x - tw - 20);
+  box.style.left = x + 'px'; box.style.top = y + 'px'; box.style.opacity = 1;
+}
+
+d3.json('stars.json').then(D => {
+  // headline figures
+  $('f-left').textContent = sgn(D.left_med); $('f-stay').textContent = sgn(D.stayed_med);
+  $('f-fell').textContent = Math.round(D.left_fell * 10) + ' in 10';
+  // hero gauges
+  for (const [id, v] of [['bg-left', D.left_med], ['bg-stay', D.stayed_med]]) {
+    const sv = d3.select('#' + id), T = Math.PI * 2, f = 1 + v;
+    const b1 = d3.arc().innerRadius(62).outerRadius(88).startAngle(0).cornerRadius(3), b2 = d3.arc().innerRadius(94).outerRadius(106).startAngle(0).cornerRadius(3);
+    sv.append('path').attr('fill', 'var(--seat)').attr('d', b1.endAngle(T)());
+    const p1 = sv.append('path').attr('fill', 'var(--fan)'), p2 = sv.append('path').attr('fill', 'var(--ink)');
+    sv.append('line').attr('y1', -110).attr('y2', -56).attr('stroke', 'var(--mute)').attr('stroke-width', 2.5);
+    const set = q => { p1.attr('d', b1.endAngle(T * Math.min(1, q))()); p2.attr('d', q > 1 ? b2.endAngle(T * (q - 1))() : null); };
+    $(id + '-v').textContent = sgn(v);
+    if (reduce) set(f); else { set(1); p1.transition().delay(500).duration(1600).ease(d3.easeCubicInOut).tween('f', () => { const it = d3.interpolate(1, f); return t => set(it(t)); }); }
+  }
+  for (const id of ['n-big', 'n-big2', 'n-big3']) $(id).textContent = D.n_big;
+  $('n-all').textContent = fmt(D.n_all);
+  $('gap-ci').textContent = `${Math.round(D.gap_ci[0] * 100)} to ${Math.round(D.gap_ci[1] * 100)}`;
+
+  // ---- ghost rings: arc length = next season's crowd as a share of her season's
+  const tip = $('tip'), TAU = Math.PI * 2;
+  const a1 = d3.arc().innerRadius(24).outerRadius(34).startAngle(0).cornerRadius(1.5);
+  const a2 = d3.arc().innerRadius(37).outerRadius(42).startAngle(0).cornerRadius(1.5);
+  const k = d3.arc().startAngle(0);
+  d3.select('#k1').attr('fill', 'var(--fan)').attr('d', k.innerRadius(8).outerRadius(13).endAngle(TAU * .75)());
+  d3.select('#k1').clone().attr('id', null).attr('fill', 'var(--seat)').attr('d', k.innerRadius(8).outerRadius(13).startAngle(TAU * .75).endAngle(TAU)()).lower();
+  d3.select('#k2').attr('fill', 'var(--fan)').attr('d', d3.arc().innerRadius(6).outerRadius(10).startAngle(0).endAngle(TAU)());
+  d3.select('#k2').clone().attr('id', null).attr('fill', 'var(--ink)').attr('d', d3.arc().innerRadius(11.5).outerRadius(14.5).startAngle(0).endAngle(TAU / 3)());
+  const left = D.stars.filter(d => !d.stayed), stay = D.stars.filter(d => d.stayed);
+  $('n-left').textContent = left.length; $('n-stay').textContent = stay.length;
+  const gauges = [];
+  const setG = (g, f) => { g.arc.attr('d', a1.endAngle(TAU * Math.min(1, f))()); g.arc2.attr('d', f > 1 ? a2.endAngle(TAU * Math.min(1, f - 1))() : null); };
+  function cells(host, list) {
+    for (const d of list) {
+      const c = document.createElement('div');
+      c.className = 'cell' + (d.name === 'Caitlin Clark' ? ' cc' : ''); c.tabIndex = 0;
+      c.setAttribute('aria-label', `${d.name}, ${d.team}, ${season(d.season)}, ${d.ppg} points a game. Home crowd ${fmt(d.h0)}, next season ${fmt(d.h1)}, ${sgn(d.pct)} against the sport's trend.`);
+      const svg = d3.select(c).append('svg').attr('viewBox', '-46 -46 92 92').attr('aria-hidden', 'true');
+      if (d.name === 'Caitlin Clark') svg.append('circle').attr('class', 'cc').attr('r', 44.5);
+      svg.append('path').attr('class', 'trk').attr('d', a1.endAngle(TAU)());
+      const g = { arc: svg.append('path').attr('class', 'arc'), arc2: svg.append('path').attr('class', 'arc2'), f: 1 + d.pct };
+      svg.append('line').attr('class', 'tick').attr('y1', -44).attr('y2', -21);
+      setG(g, reduce ? g.f : 1); gauges.push(g);
+      const last = d.name.split(' ').slice(1).join(' ') || d.name;
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = last;
+      const tm = document.createElement('div'); tm.className = 'tm'; tm.textContent = `${d.team} ’${String(d.season).slice(2)}`;
+      const pc = document.createElement('div'); pc.className = 'pc' + (d.pct < -0.005 ? ' dn' : ''); pc.textContent = sgn(d.pct);
+      c.append(nm, tm, pc);
+      const show = ev => tipFor(tip, ev, (add, line) => {
+        add('strong', d.name); add('div', `${d.team} · ${season(d.season)} · ${d.ppg} points a game`, 'm');
+        line('Home crowd that season', fmt(d.h0)); line('Next season', fmt(d.h1)); line('Change vs the sport', sgn(d.pct));
+        if (d.r0 != null && d.r1 != null) line('Road draw', `${sgnN(d.r0)} → ${sgnN(d.r1)}`);
+      });
+      c.addEventListener('mousemove', show); c.addEventListener('focus', show);
+      c.addEventListener('mouseleave', () => tip.style.opacity = 0); c.addEventListener('blur', () => tip.style.opacity = 0);
+      host.append(c);
+    }
+  }
+  cells($('c-left'), left); cells($('c-stay'), stay);
+  function play() {
+    if (reduce) return;
+    gauges.forEach((g, i) => d3.select(g.arc.node()).interrupt().transition().delay(300 + i * 28).duration(1300).ease(d3.easeCubicInOut)
+      .tween('f', () => { const it = d3.interpolate(1, g.f); return t => setG(g, it(t)); }));
+  }
+  let played = false;
+  const io = new IntersectionObserver(es => { if (!played && es.some(e => e.isIntersecting)) { played = true; play(); io.disconnect(); } }, { threshold: .25 });
+  io.observe($('c-left'));
+  if (location.hash === '#ghosts') { played = true; gauges.forEach(g => setG(g, g.f)); }
+  $('replay').addEventListener('click', play);
+  const cc = D.stars.find(d => d.name === 'Caitlin Clark' && !d.stayed);
+  if (cc) $('cc-note').textContent = `The gold ring is Caitlin Clark. Iowa sold out with her and without her (${fmt(cc.h0)} a game both years), so its home crowd can't show the drop. Her road crowds can. Iowa drew about ${fmt(cc.r0)} extra fans a game on the road in her last season and ${fmt(cc.r1)} the season after.`;
+
+  // ---- scissors
+  const tip2 = $('tip2');
+  function drawSc() {
+  const W = Math.max(340, Math.min(980, $('sc').parentElement.clientWidth)), nar = W < 600;
+  const H = nar ? 380 : 440, m = { t: 24, r: nar ? 92 : 150, b: 64, l: nar ? 40 : 56 };
+  const svg = d3.select('#sc').attr('viewBox', `0 0 ${W} ${H}`); svg.selectAll(':not(desc)').remove();
+  const bands = [...new Set(D.scissors.map(d => d.lo))];
+  const blab = b => b >= 22 ? (nar ? '22+' : '22 or more') : `${b}–${b + 3}`;
+  const x = d3.scalePoint().domain(bands).range([m.l, W - m.r]).padding(.3);
+  const all = D.scissors.flatMap(d => [d.lo80, d.hi80, d.med]);
+  const y = d3.scaleLinear().domain([Math.min(-.2, d3.min(all)), Math.max(.3, d3.max(all))]).nice().range([H - m.b, m.t]);
+  const defs = svg.append('defs');
+  const pat = defs.append('pattern').attr('id', 'hatch').attr('width', 7).attr('height', 7).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
+  pat.append('rect').attr('width', 7).attr('height', 7).attr('fill', '#1d1d1d');
+  pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 7).attr('stroke', '#4a4a4a').attr('stroke-width', 2);
+  const g = svg.append('g').attr('class', 'grid');
+  for (const t of y.ticks(6)) g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+  const ax = svg.append('g').attr('class', 'ax');
+  for (const t of y.ticks(6)) ax.append('text').attr('x', m.l - 10).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t === 0 ? '0' : sgn(t));
+  for (const b of bands) {
+    const n = D.scissors.filter(d => d.lo === b).reduce((s, d) => s + d.n, 0);
+    ax.append('text').attr('x', x(b)).attr('y', H - m.b + 22).attr('text-anchor', 'middle').attr('fill', 'var(--ink)').text(blab(b));
+    ax.append('text').attr('x', x(b)).attr('y', H - m.b + 40).attr('text-anchor', 'middle').text(nar ? n : `${n} teams`);
+  }
+  ax.append('text').attr('x', m.l).attr('y', H - 4).text(nar ? 'Top scorer’s points a game · teams →' : 'Top scorer’s points per game →');
+  svg.append('line').attr('class', 'zero').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+  const S = D.scissors.filter(d => d.stayed), L = D.scissors.filter(d => !d.stayed);
+  // the gap between the lines, hatched
+  svg.append('path').attr('class', 'wedge').attr('d', d3.area().x(d => x(d.lo)).y0((d, i) => y(L[i].med)).y1(d => y(d.med)).curve(d3.curveMonotoneX)(S));
+  const series = [{ k: nar ? 'Back' : 'She came back', rows: S, c: 'var(--ink)' }, { k: nar ? 'Left' : 'She left', rows: L, c: 'var(--fan)' }];
+  for (const s of series) {
+    svg.append('path').attr('class', 'band').attr('fill', s.c).attr('d', d3.area().x(d => x(d.lo)).y0(d => y(d.lo80)).y1(d => y(d.hi80)).curve(d3.curveMonotoneX)(s.rows));
+    svg.append('path').attr('class', 'ln').attr('stroke', s.c).attr('d', d3.line().x(d => x(d.lo)).y(d => y(d.med)).curve(d3.curveMonotoneX)(s.rows));
+    svg.selectAll(null).data(s.rows).join('circle').attr('class', 'pt').attr('fill', s.c).attr('r', 5).attr('cx', d => x(d.lo)).attr('cy', d => y(d.med));
+    const e = s.rows[s.rows.length - 1];
+    svg.append('text').attr('class', 'lab').attr('fill', s.c).attr('x', x(e.lo) + 14).attr('y', y(e.med) + 5).text(`${s.k} ${sgn(e.med)}`);
+  }
+  const eS = S[S.length - 1], eL = L[L.length - 1];
+  svg.append('text').attr('class', 'wl').attr('x', x(eS.lo) + 14).attr('y', y((eS.med + eL.med) / 2) + 5).attr('fill', 'var(--mute)')
+    .text('The gap');
+  for (const b of bands) {
+    const s = S.find(d => d.lo === b), l = L.find(d => d.lo === b);
+    svg.append('rect').attr('class', 'hit').attr('x', x(b) - x.step() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b)
+      .on('mousemove', ev => tipFor(tip2, ev, (add, line) => {
+        add('strong', `Top scorer averaged ${blab(b)} points`);
+        line(`She came back (${s.n} teams)`, sgn(s.med)); line(`She left (${l.n} teams)`, sgn(l.med));
+      })).on('mouseleave', () => tip2.style.opacity = 0);
+  }
+  }
+  drawSc(); let scw = 0; new ResizeObserver(() => { const w = $('sc').parentElement.clientWidth; if (Math.abs(w - scw) > 4) { scw = w; drawSc(); } }).observe($('sc').parentElement);
+  const S = D.scissors.filter(d => d.stayed), L = D.scissors.filter(d => !d.stayed), bands = [...new Set(D.scissors.map(d => d.lo))];
+  const blab = b => b >= 22 ? '22 or more' : `${b}–${b + 3}`;
+  $('sc-desc').textContent = 'Two lines by the top scorer’s points per game. ' + bands.map(b => {
+    const s = S.find(d => d.lo === b), l = L.find(d => d.lo === b);
+    return `${blab(b)}: came back ${sgn(s.med)}, left ${sgn(l.med)}.`; }).join(' ');
+  $('sc-model').textContent = `A regression over all ${fmt(D.n_all)} team-seasons, with season effects, says the same thing. For every extra point a top scorer averaged, the gap between her leaving and her coming back grew by about ${Math.abs(D.per_point * 100).toFixed(1)} percentage points of crowd (95% range ${Math.abs(D.per_point_ci[1] * 100).toFixed(1)} to ${Math.abs(D.per_point_ci[0] * 100).toFixed(1)}, resampling teams).`;
+
+  // ---- road arrows
+  const rd = left.filter(d => d.r0 != null && d.r1 != null && d.r0 >= 800).sort((a, b) => b.r0 - a.r0);
+  $('rd-lead').textContent = `Fans of other teams buy tickets to see a visiting star too. Among the 21-point scorers who left, the typical team's road draw fell by about ${fmt(Math.abs(D.road.left))} fans a game the next season. When the star came back, it rose by about ${fmt(D.road.stayed)}.`;
+  const xr = d3.scaleLinear().domain([Math.min(0, d3.min(rd, d => d.r1)), d3.max(rd, d => d.r0)]).nice();
+  const road = $('road');
+  const axisRow = document.createElement('div'); axisRow.className = 'rr axis'; axisRow.setAttribute('aria-hidden', 'true');
+  axisRow.innerHTML = '<div class="nm"></div><svg></svg><div class="v">Her season → next</div>';
+  road.append(axisRow);
+  const rows = [];
+  for (const d of rd) {
+    const row = document.createElement('div'); row.className = 'rr';
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = d.name;
+    const sm = document.createElement('small'); sm.textContent = `${d.team} · ${season(d.season)}`; nm.append(sm);
+    const v = document.createElement('div'); v.className = 'v';
+    const b0 = document.createElement('b'); b0.textContent = sgnN(d.r0); v.append(b0, ` → ${sgnN(d.r1)}`);
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${d.name}: road draw ${sgnN(d.r0)} fans a game, then ${sgnN(d.r1)} the next season.`);
+    row.append(nm, s, v); road.append(row); rows.push({ s, d });
+  }
+  function drawRoad() {
+    const w = rows.length ? rows[0].s.getBoundingClientRect().width : 0; if (!w) return;
+    xr.range([6, w - 8]);
+    const as = d3.select(axisRow.querySelector('svg')).attr('height', 22); as.selectAll('*').remove();
+    for (const t of xr.ticks(w < 420 ? 3 : 5)) as.append('text').attr('x', xr(t)).attr('y', 15).attr('text-anchor', 'middle').attr('fill', 'var(--mute)').attr('font-size', 12).text(t === 0 ? '0' : '+' + fmt(t));
+    for (const { s, d } of rows) {
+      const sv = d3.select(s); sv.selectAll('*').remove();
+      sv.append('line').attr('x1', xr(0)).attr('x2', xr(0)).attr('y1', 0).attr('y2', 22).attr('stroke', 'var(--rule)');
+      const a = xr(d.r0), b = xr(d.r1), up = b > a;
+      sv.append('line').attr('x1', a).attr('x2', b + (up ? -7 : 7)).attr('y1', 11).attr('y2', 11).attr('stroke', up ? 'var(--mute)' : 'var(--fan)').attr('stroke-width', 2.5);
+      sv.append('path').attr('d', up ? `M${b},11 l-9,-6 v12 z` : `M${b},11 l9,-6 v12 z`).attr('fill', up ? 'var(--mute)' : 'var(--fan)');
+      sv.append('circle').attr('cx', a).attr('cy', 11).attr('r', 5).attr('fill', d.name === 'Caitlin Clark' ? 'var(--gold)' : 'var(--ink)');
+    }
+  }
+  drawRoad(); new ResizeObserver(drawRoad).observe(road);
+
+  // ---- table
+  const tb = document.querySelector('#tbl tbody');
+  for (const d of D.stars) {
+    const tr = tb.insertRow();
+    for (const v of [d.name, d.team, season(d.season), d.ppg.toFixed(1), d.stayed ? 'Yes' : 'No', fmt(d.h0), fmt(d.h1), sgn(d.pct)]) tr.insertCell().textContent = v;
+  }
+});
+}
+</script>
+<script>{const b=document.querySelector('nav.top .share');if(b)b.addEventListener('click',()=>{navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied';setTimeout(()=>{b.textContent='Copy link'},1600)}).catch(()=>{b.textContent='Copy from the address bar'})})}</script>
+</body>
+</html>

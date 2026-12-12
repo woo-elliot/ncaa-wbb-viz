@@ -44,7 +44,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Stories"><div><a class="home" href="../">Full court, empty seats</a><a href="../last-march/">The Last March</a><a href="../empty-seats/">27 Million Empty Seats</a><a href="../methods/" aria-current="page">Methods</a><button class="share" type="button">Copy link</button></div></nav>
+<nav class="top" aria-label="Stories"><div><a class="home" href="../">Full court, empty seats</a><a href="../last-march/">The Last March</a><a href="../empty-seats/">27 Million Empty Seats</a><a href="../star-power/">After the Star</a><a href="../methods/" aria-current="page">Methods</a><button class="share" type="button">Copy link</button></div></nav>
 <main>
  <h1>Methods</h1>
  <p class="by">How The Last March and 27 Million Empty Seats were made · By Elliot Woo</p>
@@ -53,6 +53,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
  <h2>Data used</h2>
  <ul>
   <li><b>games</b> (114,705 games, 2005–06 to 2025–26): date, home and away team, neutral site, attendance, venue and capacity, conference.</li>
+  <li><b>game_box</b> (1.7 million player-game rows): points and games played, used to find each team's top scorer for After the Star.</li>
   <li><b>teams</b>: conference names. The file reflects 2026–27 conferences, so 2025–26 games use each game's own conference id instead.</li>
   <li><b>Map data</b>: U.S. Census 2023 Gazetteer (city coordinates) and us-atlas state outlines.</li>
  </ul>
@@ -65,6 +66,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <li><b>A host's "usual crowd"</b> is its median home attendance that season, excluding the Iowa game. I used the median so one huge game doesn't skew it.</li>
   <li><b>Road draws:</b> a visitor's extra fans are the game's attendance minus the host's median home crowd that season, not counting that game. Visitors need six or more road games.</li>
   <li><b>Sport-wide growth:</b> each team's median home crowd compared with its own 2018–19 median, then the median across teams. Comparing teams with themselves avoids changes in how many games ESPN recorded.</li>
+  <li><b>After the Star:</b> a team's star is its top scorer by points per game, with 15 or more games played. She "came back" if she played at least one game for the same team the next season, so injuries count as leaving. Crowd change is the log change in the team's median home crowd from her season to the next, minus the median log change of all teams that year. Seasons 2021–22 through 2024–25, each followed into the next (1,436 team-seasons, 57 with a 21-point scorer).</li>
   <li><b>Arena chart:</b> each team's main arena (most home games), with at least five home games: 345 arenas, 4,993 games.</li>
  </ul>
 
@@ -72,6 +74,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
  <div class="checks">
   <div style="--c:var(--gold)"><strong>−46% vs −4%</strong><span>Iowa-game crowds at nine arenas fell 46% from 2023–24 to 2025–26, while those hosts' own usual crowds fell 4%. The drop is specific to Iowa.</span></div>
   <div style="--c:var(--fan)"><strong>+10.3%</strong><span>Saturday vs weeknight crowds, comparing each team with itself and adjusting for conference games and month. 95% range 8.0% to 12.6% (cluster bootstrap by team, 200 resamples, 20,222 games).</span></div>
+  <div style="--c:var(--ink)"><strong>1.8 points per point</strong><span>Across all 1,436 top scorers, each extra point she averaged widened the gap between leaving and coming back by about 1.8 percentage points of crowd. 95% range 0.7 to 2.9 (bootstrap by team, 500 resamples, with season effects).</span></div>
   <div style="--c:var(--fan)"><strong>Sunday's lead flips</strong><span>Sunday's raw median crowd is twice Saturday's, but within teams Saturday leads. That's Simpson's paradox, and the page shows both views.</span></div>
  </div>
 
@@ -80,6 +83,7 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <li><b>Attendance is self-reported</b> by schools, and some report tickets distributed rather than people in seats.</li>
   <li><b>Nine arenas is a small sample</b> for The Last March, which is why every arena is shown individually alongside the totals.</li>
   <li><b>The Saturday estimate is an association, not an experiment.</b> Schools choose their schedules, and opponent strength and TV slots are not in the model.</li>
+  <li><b>After the Star can't separate the player from the team.</b> Losing a top scorer usually means losing games, and the data doesn't say why she left. Only 57 team-seasons had a 21-point scorer, so the headline gap has a wide 95% range (4 to 41 points). The trend across all top scorers is the steadier evidence.</li>
   <li><b>Clark's effect isn't isolated from Iowa's success</b>: Iowa reached two national finals in her last two seasons. The story is about the Clark era, not her alone.</li>
  </ul>
 
@@ -90,7 +94,8 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .venv/bin/python -I scripts/prep_seats.py raw docs/empty-seats/seats.json
 .venv/bin/python -I scripts/prep_decide.py raw docs/empty-seats/seats.json
 .venv/bin/python -I scripts/saturday_model.py raw docs/empty-seats/seats.json
-.venv/bin/python -I scripts/prep_draws.py raw docs/empty-seats/seats.json</code></pre>
+.venv/bin/python -I scripts/prep_draws.py raw docs/empty-seats/seats.json
+.venv/bin/python -I scripts/prep_stars.py raw docs/star-power/stars.json</code></pre>
  <p><code>raw/</code> holds the challenge's Parquet files. Tools: Python and DuckDB for analysis, D3.js for the visualizations, and GitHub Pages for hosting.</p>
 </main>
 <script>
