@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Last March poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:48in 36in;margin:0}
+:root{--bg:#121212;--ink:#f2f2f2;--mute:#a8a8a8;--land:#242424;--rule:#3a3a3a;--gold:#ffcd00;--now:#f2f2f2;--pre:#5a5a5a}
+*{box-sizing:border-box;margin:0}
+html,body{width:4608px;height:3456px;background:var(--bg);color:var(--ink);font:500 34px/1.45 Barlow,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:4608px;height:3456px;padding:150px 170px 120px;display:grid;grid-template-rows:auto 1fr auto auto;gap:70px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.02}
+.by{font-size:40px;color:var(--mute);margin-bottom:26px}
+h1{font-size:176px;max-width:3000px}
+.dek{font-size:52px;color:var(--mute);max-width:2900px;margin-top:34px;line-height:1.35}
+.mid{display:grid;grid-template-columns:2900px 1fr;gap:120px;min-height:0}
+#mapsvg{display:block;width:2900px;height:1640px}
+.legend{display:flex;gap:60px;font-size:36px;color:var(--mute);margin-top:22px}
+.sw{display:inline-block;width:80px;height:26px;border-radius:5px;margin-right:16px;vertical-align:-4px}
+.state{fill:var(--land);stroke:var(--bg);stroke-width:2}
+.rg{stroke:var(--gold)}.rb{stroke:var(--now)}.cg{fill:var(--gold)}.cb{fill:var(--now)}
+.lab{font:600 40px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:10px;stroke-linejoin:round}
+.lab .n{font-weight:500;fill:var(--mute);font-size:34px}
+.fig{border-top:5px solid var(--ink);padding-top:22px;margin-bottom:56px}
+.fig b{display:block;font:700 124px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.fig span{display:block;color:var(--mute);font-size:38px;margin-top:12px;line-height:1.35}
+.fig .ar{color:var(--mute);font-size:80px}
+.means h2{font-size:64px;margin-bottom:24px}
+.means p{font-size:36px;color:var(--ink);margin-bottom:22px;line-height:1.4}
+.means p b{color:var(--gold);font-weight:600}
+.low{display:grid;grid-template-columns:1.25fr 1fr 1.05fr;gap:120px}
+.low h3{font-size:62px;margin-bottom:26px;border-top:5px solid var(--ink);padding-top:20px}
+.row{display:grid;grid-template-columns:330px 1fr 150px;gap:24px;align-items:center;height:70px;border-bottom:2px solid var(--rule);font-size:34px}
+.row .nm{font-weight:600;line-height:1.1}.row .nm small{display:block;color:var(--mute);font-weight:500;font-size:26px}
+.trk{position:relative;height:40px}
+.trk .ln{position:absolute;top:18px;height:5px;background:var(--pre)}
+.trk .d{position:absolute;top:4px;width:32px;height:32px;margin-left:-16px;border-radius:50%}
+.trk .d.g{background:var(--gold)}.trk .d.b{background:var(--now);box-shadow:0 0 0 4px var(--bg)}
+.trk .tk{position:absolute;top:0;width:4px;height:40px;margin-left:-2px;background:var(--mute)}
+.pct{text-align:right;font:700 44px "Barlow Condensed",sans-serif}
+.bar{display:grid;grid-template-columns:150px 1fr 160px;gap:22px;align-items:center;height:54px;font-size:32px}
+.bar .t{position:relative;height:36px}
+.bar .f{height:100%;border-radius:0 6px 6px 0}
+.f.pre{background:var(--pre)}.f.cl{background:var(--gold)}.f.post{background:var(--now)}
+.bar .v{text-align:right}
+.cap{position:absolute;top:-8px;bottom:-8px;border-left:4px dashed var(--mute)}
+.key{display:flex;gap:40px;font-size:30px;color:var(--mute);margin-top:18px}
+.key i{display:inline-block;width:28px;height:28px;border-radius:4px;margin-right:12px;vertical-align:-4px}
+.note{font-size:30px;color:var(--mute);margin-top:14px;line-height:1.4}
+.qr{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-top:10px}
+.qr img{width:420px;height:420px;background:#fff;padding:22px;border-radius:18px}
+.qr p{font-size:40px;line-height:1.35}
+.qr p b{display:block;font:700 70px/1.05 "Barlow Condensed",sans-serif;margin-bottom:18px}
+.qr .url{color:var(--gold);font-weight:600;font-size:36px;margin-top:20px}
+.also{margin-top:50px;border-top:2px solid var(--rule);padding-top:26px;font-size:34px;color:var(--mute)}
+.also b{color:var(--ink);font:700 54px "Barlow Condensed",sans-serif;display:block}
+footer{display:flex;justify-content:space-between;gap:80px;font-size:28px;color:var(--mute);border-top:3px solid var(--ink);padding-top:26px;line-height:1.45}
+footer p{max-width:2700px}
+</style>
+</head>
+<body>
+<div class="page">
+ <header>
+  <p class="by">By Elliot Woo · Boiler Up, Hammer Data Challenge 2026 · Purdue University</p>
+  <h1>Two years after Caitlin Clark, Iowa's road crowds fell by half. Its home crowd never left.</h1>
+  <p class="dek">In 2023–24, Clark's final season, 10 of Iowa's 11 road arenas were at least 98% full. In 2025–26, Iowa returned to nine of the same arenas. Each ribbon is one road trip, and its width is the crowd.</p>
+ </header>
+
+ <div class="mid">
+  <div>
+   <svg id="mapsvg" viewBox="0 0 2900 1640"></svg>
+   <div class="legend">
+    <span><i class="sw" style="background:var(--gold)"></i>2023–24 crowd, Clark's final season</span>
+    <span><i class="sw" style="background:var(--now)"></i>2025–26 crowd, same arena</span>
+    <span>Gold left showing = fans who stopped coming</span>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><b>113,438 <span class="ar">→</span> 60,808</b><span>fans at the same nine road arenas (−46%)</span></div>
+   <div class="fig"><b>−4%</b><span>change in those nine hosts' own usual crowds over the same two years. The drop is Iowa's, not the sport's.</span></div>
+   <div class="fig"><b>14,998 <span class="ar">→</span> 14,996</b><span>Iowa's average home crowd in a 15,056-seat arena. Full both seasons.</span></div>
+   <div class="means">
+    <h2>A star's road draw is rented. The home crowd is owned.</h2>
+    <p><b>Iowa kept about 8,800 fans a game.</b> Its home crowd grew from 6,163 in 2018–19 to 14,996 in 2025–26.</p>
+    <p><b>The decision:</b> when a program has a star, turn the surge into season tickets and home-game habits while it lasts.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="low">
+  <div>
+   <h3>Arena by arena</h3>
+   <div id="rows"></div>
+   <p class="note">Gold dot: 2023–24 crowd. White dot: 2025–26 crowd. Grey tick: the host's typical 2025–26 home crowd. Scale 0 to 20,000.</p>
+  </div>
+  <div>
+   <h3>Iowa City never emptied</h3>
+   <div id="home"></div>
+   <div class="key"><span><i style="background:var(--pre)"></i>Before Clark</span><span><i style="background:var(--gold)"></i>Clark's four seasons</span><span><i style="background:var(--now)"></i>After</span></div>
+   <p class="note">Average regular-season home crowd. Dashed line: 15,056 seats. 2020–21 had COVID-19 limits on fans.</p>
+  </div>
+  <div>
+   <h3>Explore it yourself</h3>
+   <div class="qr">
+    <img src="qr.svg" alt="QR code linking to the interactive site">
+    <p><b>Make a guess, then see every arena.</b>Interactive map, the 345-arena story "27 Million Empty Seats", and a tool that shows what your school leaves on the table.<span class="url" style="display:block">woo-elliot.github.io/ncaa-wbb-viz</span></p>
+   </div>
+   <div class="also"><b>27.5 million empty seats</b>The typical 2025–26 Division I women's game filled 17% of its arena. UConn and Iowa filled nearly 100%.</div>
+  </div>
+ </div>
+
+ <footer>
+  <p><b style="color:var(--ink)">Data and method.</b> NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse). Regular-season games only, excluding neutral sites. A host's typical crowd is its median home attendance that season, excluding the Iowa game. Ohio State and Minnesota were not on Iowa's 2025–26 road schedule. Map: U.S. Census Gazetteer and us-atlas.</p>
+  <p style="max-width:1100px"><b style="color:var(--ink)">Form.</b> After Charles Minard's 1869 map of Napoleon's Russian campaign, where a band's width is the number of people.</p>
+ </footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const fmt = d3.format(','), pct = (a, b) => Math.round((b / a - 1) * 100);
+const seasonLabel = s => `${s - 1}–${String(s).slice(2)}`;
+const era = s => s < 2021 ? 'pre' : s <= 2024 ? 'cl' : 'post';
+Promise.all([fetch('../docs/last-march/march.json').then(r => r.json()), fetch('../docs/last-march/states-10m.json').then(r => r.json())]).then(([D, us]) => {
+  // map
+  const W = 2900, H = 1640, svg = d3.select('#mapsvg');
+  const pts = { type: 'MultiPoint', coordinates: [[D.home.lon, D.home.lat], ...D.stops.map(s => [s.lon, s.lat])] };
+  const proj = d3.geoAlbers().rotate([88, 0]).center([0, 41]).parallels([38, 45]).fitExtent([[260, 170], [W - 300, H - 150]], pts);
+  svg.append('g').selectAll('path').data(topojson.feature(us, us.objects.states).features).join('path').attr('class', 'state').attr('d', d3.geoPath(proj));
+  const k = 150 / 18660, h = proj([D.home.lon, D.home.lat]);
+  const rHome = k * D.homeAvg.find(d => d.season === 2024).avg / 2;
+  const g = svg.append('g'), labs = [];
+  D.stops.slice().sort((a, b) => b.a24 - a.a24).forEach(s => {
+    const p = proj([s.lon, s.lat]), dx = p[0] - h[0], dy = p[1] - h[1], L = Math.hypot(dx, dy) || 1;
+    const c = [h[0] + dx / 2 + dy * 0.2, h[1] + dy / 2 - dx * 0.2], cl = Math.hypot(c[0] - h[0], c[1] - h[1]) || 1;
+    const st = [h[0] + (c[0] - h[0]) / cl * rHome, h[1] + (c[1] - h[1]) / cl * rHome];
+    const d = `M${st[0]},${st[1]}Q${c[0]},${c[1]} ${p[0]},${p[1]}`;
+    const tl = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1, ux = (p[0] - c[0]) / tl, uy = (p[1] - c[1]) / tl;
+    const w24 = k * s.a24, w26 = s.a26 ? k * s.a26 : 0;
+    g.append('path').attr('class', 'rg').attr('d', d).attr('fill', 'none').attr('stroke-width', w24);
+    g.append('circle').attr('class', 'cg').attr('cx', p[0]).attr('cy', p[1]).attr('r', w24 / 2);
+    if (w26) { g.append('path').attr('class', 'rb').attr('d', d).attr('fill', 'none').attr('stroke-width', w26); g.append('circle').attr('class', 'cb').attr('cx', p[0]).attr('cy', p[1]).attr('r', w26 / 2); }
+    labs.push({ s, x: p[0] + ux * (w24 / 2 + 22), y: p[1] + uy * (w24 / 2 + 22), ux, uy });
+  });
+  svg.append('circle').attr('class', 'cg').attr('cx', h[0]).attr('cy', h[1]).attr('r', rHome + 4);
+  svg.append('circle').attr('class', 'cb').attr('cx', h[0]).attr('cy', h[1]).attr('r', k * D.homeAvg.find(d => d.season === 2026).avg / 2);
+  labs.push({ s: null, x: h[0], y: h[1] + rHome + 22, ux: 0, uy: 1 });
+  const top = svg.append('g');
+  for (const l of labs) {
+    const t = top.append('text').attr('class', 'lab').attr('x', l.x).attr('y', l.y + (l.uy > 0.5 ? 36 : l.uy < -0.5 ? -46 : -6))
+      .attr('text-anchor', l.ux > 0.25 ? 'start' : l.ux < -0.25 ? 'end' : 'middle');
+    t.append('tspan').text(l.s ? l.s.opp : 'Iowa City');
+    t.append('tspan').attr('class', 'n').attr('x', l.x).attr('dy', 42)
+      .text(!l.s ? 'home: full, both seasons' : l.s.a26 ? `${fmt(l.s.a24)} → ${fmt(l.s.a26)}` : `${fmt(l.s.a24)} · no 2025–26 visit`);
+    const bb = t.node().getBBox(), shift = bb.x < 8 ? 8 - bb.x : bb.x + bb.width > W - 8 ? W - 8 - bb.x - bb.width : 0;
+    if (shift) t.attr('transform', `translate(${shift},0)`);
+  }
+  // arena rows
+  const x = v => (v / 20000 * 100).toFixed(2) + '%';
+  const both = D.stops.filter(s => s.a26).sort((a, b) => pct(a.a24, a.a26) - pct(b.a24, b.a26));
+  document.getElementById('rows').innerHTML = both.map(s => `<div class="row"><div class="nm">${s.opp}<small>${fmt(s.a24)} → ${fmt(s.a26)}</small></div>
+    <div class="trk"><div class="ln" style="left:${x(Math.min(s.a24, s.a26))};width:calc(${x(Math.max(s.a24, s.a26))} - ${x(Math.min(s.a24, s.a26))})"></div><div class="tk" style="left:${x(s.m26)}"></div>
+    <div class="d g" style="left:${x(s.a24)}"></div><div class="d b" style="left:${x(s.a26)}"></div></div>
+    <div class="pct">${pct(s.a24, s.a26) > 0 ? '+' : '−'}${Math.abs(pct(s.a24, s.a26))}%</div></div>`).join('');
+  // home bars
+  const mx = 16000;
+  document.getElementById('home').innerHTML = D.homeAvg.map(hh => `<div class="bar"><span>${seasonLabel(hh.season)}</span>
+    <div class="t"><div class="f ${era(hh.season)}" style="width:${(hh.avg / mx * 100).toFixed(2)}%"></div><div class="cap" style="left:${(D.home.cap / mx * 100).toFixed(2)}%"></div></div>
+    <span class="v">${fmt(hh.avg)}</span></div>`).join('');
+  document.body.dataset.ready = '1';
+});
+}
+</script>
+</body>
+</html>

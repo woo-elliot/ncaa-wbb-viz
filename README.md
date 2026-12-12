@@ -19,6 +19,8 @@ python3 -m venv .venv && .venv/bin/pip install duckdb pandas
 .venv/bin/python -I scripts/prep_decide.py raw docs/empty-seats/seats.json
 .venv/bin/python -I scripts/saturday_model.py raw docs/empty-seats/seats.json
 ```
+
+`scripts/explore/` holds the one-off checks I ran while looking for the stories (data profiling, Clark-era crowds, shot locations, conference mapping). They are not needed to rebuild the site.
 `raw/` holds the challenge's Parquet files (not committed). The pages are static HTML + D3.js.
 
 By Elliot Woo.
