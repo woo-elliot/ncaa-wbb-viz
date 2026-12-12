@@ -73,10 +73,18 @@ p{max-width:68ch;margin:.6em 0}
 .next small{display:block;color:var(--mute);font-size:14px}
 .next b{font:700 clamp(24px,3vw,32px)/1.1 "Barlow Condensed",sans-serif}
 .next:hover b,.next:focus-visible b{text-decoration:underline}
+details.data{margin-top:28px}details.data summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.data summary:focus-visible,#tbl th button:focus-visible{outline:3px solid var(--fan);outline-offset:2px}
+.scroll{overflow-x:auto;max-height:70vh;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th button{font:600 14px Barlow,sans-serif;color:var(--mute);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-align:inherit}
+th[aria-sort=ascending] button::after{content:" ↑"}th[aria-sort=descending] button::after{content:" ↓"}th[aria-sort] button{color:var(--ink)}
+td small{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 .foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
 .foot p{max-width:90ch}
 @media(prefers-reduced-motion:reduce){.tip{transition:none}}
-</style>
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band">
@@ -118,6 +126,14 @@ p{max-width:68ch;margin:.6em 0}
   <h2>Every conference, every arena: the SEC and Big Ten fill the most, but even they leave over half their seats empty</h2>
   <p>Same rings, grouped by 2025–26 conference and drawn to one scale. Conferences are ordered by total seats; the percentage is the average share of seats filled.</p>
   <div class="grid" id="grid"></div>
+  <details class="data"><summary>Show all 345 arenas as a table</summary>
+   <p class="note">Select a column heading to sort.</p>
+   <div class="scroll"><table class="stack" id="tbl"><thead><tr>
+    <th><button type="button" data-k="team">Team</button></th><th><button type="button" data-k="conf">Conference</button></th>
+    <th><button type="button" data-k="cap">Seats</button></th><th><button type="button" data-k="avg">Average crowd</button></th>
+    <th><button type="button" data-k="fill">Filled</button></th><th><button type="button" data-k="empty">Empty seats, season</button></th>
+   </tr></thead><tbody></tbody></table></div>
+  </details>
  </div>
 </section>
 
@@ -226,8 +242,22 @@ function drawBars(D) {
   document.getElementById('dowrel').innerHTML = days.map(d => `<div class="bar" style="grid-template-columns:3em minmax(0,1fr) 3.6em"><span>${d.slice(0, 3)}</span><div class="t" style="background:none"><div class="f ${rel[d] === best ? '' : 'g'}" style="width:${(rel[d] / 1.1 * 100).toFixed(1)}%"></div></div><span class="v">${Math.round(rel[d] * 100)}%</span></div>`).join('');
 }
 
+function drawTable(D) {
+  let key = 'fill', dir = -1;
+  const tb = document.querySelector('#tbl tbody');
+  const render = () => {
+    const rows = D.venues.slice().sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0) * dir);
+    tb.innerHTML = rows.map(v => `<tr><td>${esc(v.team)}<small> · ${esc(v.venue)}</small></td><td>${esc(v.conf)}</td><td>${fmt(v.cap)}</td><td>${fmt(v.avg)}</td><td>${pctf(v.fill)}</td><td>${fmt(v.empty)}</td></tr>`).join('');
+    document.querySelectorAll('#tbl th button').forEach(b => b.closest('th').setAttribute('aria-sort', b.dataset.k === key ? (dir > 0 ? 'ascending' : 'descending') : 'none'));
+  };
+  document.querySelectorAll('#tbl th button').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k; dir = k === key ? -dir : (k === 'team' || k === 'conf' ? 1 : -1); key = k; render();
+  }));
+  render();
+}
+
 fetch('seats.json').then(r => r.json()).then(D => {
-  drawBars(D);
+  drawBars(D); drawTable(D);
   const ro = new ResizeObserver(() => drawField(D)); ro.observe(document.getElementById('fieldsvg'));
   let lastW = 0; const rg = new ResizeObserver(() => { const w = document.getElementById('grid').clientWidth; if (Math.abs(w - lastW) > 40) { lastW = w; drawGrid(D); } });
   rg.observe(document.getElementById('grid'));

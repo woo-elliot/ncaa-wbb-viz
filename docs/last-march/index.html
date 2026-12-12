@@ -74,11 +74,19 @@ p{max-width:68ch;margin:.6em 0}
 .next small{display:block;color:var(--mute);font-size:14px}
 .next b{font:700 clamp(24px,3vw,32px)/1.1 "Barlow Condensed",sans-serif}
 .next:hover b,.next:focus-visible b{text-decoration:underline}
+.replay{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;margin-left:auto}
+.replay:focus-visible,#mapsvg g[tabindex]:focus-visible .rge,details summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#mapsvg g[tabindex]:focus{outline:none}#mapsvg g[tabindex]:focus-visible .rge{stroke:var(--ink);stroke-width:inherit}
+.legend{align-items:center}
+details.data{margin-top:18px}details.data summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 .foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
 .foot p{max-width:90ch}
 @media(max-width:560px){.lab .n{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.6em}.axis{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.6em}}
 @media(prefers-reduced-motion:reduce){.tip{transition:none}}
-</style>
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band">
@@ -99,6 +107,7 @@ p{max-width:68ch;margin:.6em 0}
    <span><i class="sw g"></i>2023–24 crowd, Clark's final season</span>
    <span><i class="sw b"></i>2025–26 crowd, same arena</span>
    <span>Ribbon width = fans in the building. Gold left showing = fans who stopped coming.</span>
+   <button id="replay" type="button" class="replay">Replay the map</button>
   </div>
  </div>
 </header>
@@ -109,6 +118,7 @@ p{max-width:68ch;margin:.6em 0}
   <p>Each row runs from the 2023–24 crowd when Iowa visited (gold dot) to the 2025–26 crowd (plain dot). The grey tick is the host's typical home crowd in 2025–26: its median, excluding the Iowa game.</p>
   <div class="axis" aria-hidden="true"><div></div><div><span>0</span><span>5,000</span><span>10,000</span><span>15,000</span><span>20,000</span></div><div></div></div>
   <div class="rows" id="rows"></div>
+  <details class="data"><summary>Show the data as a table</summary><div class="scroll"><table class="stack" id="tbl"></table></div></details>
  </div>
 </section>
 
@@ -149,6 +159,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const pct = (a, b) => Math.round((b / a - 1) * 100);
 const seasonLabel = s => `${s - 1}–${String(s).slice(2)}`;
 const tip = document.getElementById('tip');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function rowsHTML(D) {
   const max = 20000, x = v => (v / max * 100).toFixed(2) + '%';
@@ -167,6 +178,9 @@ function rowsHTML(D) {
     </div>`;
   };
   document.getElementById('rows').innerHTML = both.concat(only).map(row).join('');
+  const x2 = (a, m) => (a / m).toFixed(1) + '×';
+  document.getElementById('tbl').innerHTML = '<thead><tr><th>Arena (host)</th><th>2023–24 crowd</th><th>vs host usual</th><th>2025–26 crowd</th><th>vs host usual</th><th>Change</th></tr></thead><tbody>' +
+    both.concat(only).map(s => `<tr><td>${esc(s.venue)} (${esc(s.opp)})</td><td>${fmt(s.a24)}</td><td>${x2(s.a24, s.m24)}</td><td>${s.a26 ? fmt(s.a26) : '—'}</td><td>${s.a26 ? x2(s.a26, s.m26) : '—'}</td><td>${s.a26 ? (pct(s.a24, s.a26) > 0 ? '+' : '−') + Math.abs(pct(s.a24, s.a26)) + '%' : 'no visit'}</td></tr>`).join('') + '</tbody>';
 }
 
 function era(s) { return s < 2021 ? 'pre' : s <= 2024 ? 'cl' : 'post'; }
@@ -187,10 +201,11 @@ function barsHTML(D) {
     '<p style="font-size:13px;color:var(--mute);margin:6px 0 0">Dashed line: 1.0×, the host\'s usual crowd.</p>';
 }
 
-function drawMap(D, us) {
+function drawMap(D, us, animate) {
   const svg = d3.select('#mapsvg');
   const W = svg.node().clientWidth;
-  if (!W) return;
+  if (!W || (!animate && W === drawMap.w)) return;
+  drawMap.w = W;
   const H = Math.round(Math.max(340, Math.min(W * 0.6, 640)));
   svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
   svg.selectAll('*').remove();
@@ -208,7 +223,7 @@ function drawMap(D, us) {
   const rHome = k * D.homeAvg.find(d => d.season === 2024).avg / 2;
   const order = D.stops.slice().sort((a, b) => b.a24 - a.a24);
   const g = svg.append('g'), labs = [];
-  for (const s of order) {
+  order.forEach((s, i) => {
     const p = proj([s.lon, s.lat]);
     const dx = p[0] - h[0], dy = p[1] - h[1], L = Math.hypot(dx, dy) || 1;
     // bend each ribbon to the left of its heading, like a flight path, so neighbours separate
@@ -218,21 +233,23 @@ function drawMap(D, us) {
     const d = `M${st[0]},${st[1]}Q${c[0]},${c[1]} ${p[0]},${p[1]}`;
     const tl = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1, ux = (p[0] - c[0]) / tl, uy = (p[1] - c[1]) / tl;
     const w24 = k * s.a24, w26 = s.a26 ? k * s.a26 : 0;
-    const grp = g.append('g');
-    const ln = (cls, w) => grp.append('path').attr('class', cls).attr('d', d).attr('fill', 'none').attr('stroke-width', w);
-    ln('rge', w24 + 2); ln('rg', w24);
-    grp.append('circle').attr('class', 'cg').attr('cx', p[0]).attr('cy', p[1]).attr('r', w24 / 2).attr('stroke-width', 1);
-    if (w26) { ln('rb', w26); grp.append('circle').attr('class', 'cb').attr('cx', p[0]).attr('cy', p[1]).attr('r', w26 / 2); }
+    const grp = g.append('g').attr('tabindex', 0).attr('role', 'img')
+      .attr('aria-label', `${s.opp}: ${fmt(s.a24)} fans in 2023–24` + (s.a26 ? `, ${fmt(s.a26)} in 2025–26` : ', no 2025–26 visit'));
+    const ln = (cls, w) => grp.append('path').attr('class', cls).attr('d', d).attr('fill', 'none').attr('stroke-width', w).attr('data-i', i);
+    ln('rge a24', w24 + 2); ln('rg a24', w24);
+    const endc = grp.append('circle').attr('class', 'cg e24').attr('cx', p[0]).attr('cy', p[1]).attr('r', w24 / 2).attr('stroke-width', 1).attr('data-i', i);
+    if (w26) { ln('rb a26', w26); grp.append('circle').attr('class', 'cb e26').attr('cx', p[0]).attr('cy', p[1]).attr('r', w26 / 2).attr('data-i', i); }
     ln('hit', Math.max(w24, 22));
-    grp.on('pointerenter pointermove', ev => showTip(ev, s)).on('pointerleave', () => tip.style.opacity = 0);
+    grp.on('pointerenter pointermove', ev => showTip(ev, s)).on('pointerleave blur', () => tip.style.opacity = 0)
+      .on('focus', () => { const r = endc.node().getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.top }, s); });
     const off = w24 / 2 + 8;
     labs.push({ s, x: p[0] + ux * off, y: p[1] + uy * off, ux, uy });
-  }
+  });
   // home disk: both seasons full, so the 2025-26 disk covers the 2023-24 one
   svg.append('circle').attr('class', 'cg').attr('cx', h[0]).attr('cy', h[1]).attr('r', rHome + 2).attr('stroke-width', 1);
   svg.append('circle').attr('class', 'cb').attr('cx', h[0]).attr('cy', h[1]).attr('r', k * D.homeAvg.find(d => d.season === 2026).avg / 2);
   labs.push({ s: null, x: h[0], y: h[1] + rHome + 8, ux: 0, uy: 1 });
-  const top = svg.append('g');
+  const top = svg.append('g').attr('class', 'labs');
   for (const l of labs) {
     const anchor = l.ux > 0.25 ? 'start' : l.ux < -0.25 ? 'end' : 'middle';
     const t = top.append('text').attr('class', 'lab').attr('x', l.x).attr('y', l.y + (l.uy > 0.5 ? 12 : l.uy < -0.5 ? -16 : -2)).attr('text-anchor', anchor);
@@ -244,6 +261,27 @@ function drawMap(D, us) {
     const shift = bb.x < 4 ? 4 - bb.x : bb.x + bb.width > W - 4 ? W - 4 - bb.x - bb.width : 0;
     if (shift) t.attr('transform', `translate(${shift},0)`);
   }
+  if (animate && !still) play(svg);
+}
+
+// Opening: gold ribbons draw out from Iowa City, then the 2025-26 ribbons follow, thinner
+function play(svg) {
+  const draw = (sel, t0) => sel.each(function () {
+    const el = d3.select(this), L = this.getTotalLength(), i = +this.dataset.i;
+    el.interrupt().attr('stroke-dasharray', `${L} ${L}`).attr('stroke-dashoffset', L)
+      .transition().delay(t0 + i * 90).duration(900).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0)
+      .on('end', () => el.attr('stroke-dasharray', null));
+  });
+  const pop = (sel, t0) => sel.interrupt().attr('opacity', 0).transition().delay(function () { return t0 + this.dataset.i * 90 + 800; }).duration(250).attr('opacity', 1);
+  draw(svg.selectAll('path.a24'), 0); pop(svg.selectAll('circle.e24'), 0);
+  draw(svg.selectAll('path.a26'), 1500); pop(svg.selectAll('circle.e26'), 1500);
+  svg.select('.labs').interrupt().attr('opacity', 0).transition().delay(2600).duration(500).attr('opacity', 1);
+  // safety net: if animation frames never run (background tab, screenshot tools), show the finished map
+  clearTimeout(play.t);
+  play.t = setTimeout(() => {
+    svg.selectAll('path.a24, path.a26').interrupt().attr('stroke-dasharray', null).attr('stroke-dashoffset', null);
+    svg.selectAll('circle.e24, circle.e26, .labs').interrupt().attr('opacity', 1);
+  }, 4500);
 }
 
 function showTip(ev, s) {
@@ -264,8 +302,11 @@ function showTip(ev, s) {
 Promise.all([fetch('march.json').then(r => r.json()), fetch('states-10m.json').then(r => r.json())])
   .then(([D, us]) => {
     rowsHTML(D); barsHTML(D);
-    const ro = new ResizeObserver(() => drawMap(D, us));
+    let first = true;
+    const ro = new ResizeObserver(() => { drawMap(D, us, first); first = false; });
     ro.observe(document.getElementById('mapsvg'));
+    document.getElementById('replay').addEventListener('click', () => drawMap(D, us, true));
+    if (still) document.getElementById('replay').hidden = true;
   })
   .catch(() => { document.getElementById('map').textContent = 'The map data could not be loaded.'; });
 }

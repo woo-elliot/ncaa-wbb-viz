@@ -6,48 +6,138 @@
 <title>Full Court, Empty Seats</title>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Full court, empty seats">
-<meta property="og:description" content="Two data stories on NCAA women's basketball crowds by Elliot Woo: The Last March and 27 Million Empty Seats.">
+<meta property="og:description" content="Two data stories on NCAA women's basketball crowds by Elliot Woo: The Last March and 27 Million Empty Seats. Make two guesses, then see the data.">
 <meta property="og:url" content="https://woo-elliot.github.io/ncaa-wbb-viz/">
 <meta property="og:image" content="https://woo-elliot.github.io/ncaa-wbb-viz/last-march/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Two data stories on NCAA women's basketball crowds by Elliot Woo: The Last March and 27 Million Empty Seats.">
+<meta name="description" content="Two data stories on NCAA women's basketball crowds by Elliot Woo: The Last March and 27 Million Empty Seats. Make two guesses, then see the data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#dcdcdc,#333)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#dcdcdc,#333);--gold:#ffcd00;--goldedge:light-dark(#b08c00,#ffcd00);--now:light-dark(#141414,#f2f2f2);--fan:light-dark(#e8590c,#ff7a2e);--seat:light-dark(#e6e6e3,#343434);--seatedge:light-dark(#c4c4c0,#555)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:clamp(32px,6vw,80px) max(5vw,16px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
 h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;margin:0}
 h1{font-size:clamp(36px,6vw,60px)}
-.by{color:var(--mute);margin:12px 0 36px}
+h2{font-size:clamp(26px,3.4vw,36px)}
+p{max-width:64ch;margin:.5em 0}
+.by{color:var(--mute);margin:12px 0 32px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:36px 48px;margin-bottom:56px}
+.game{border-top:6px solid var(--c);padding-top:14px}
+.game h2 small{display:block;font:600 15px Barlow,sans-serif;color:var(--mute);margin-bottom:6px}
+.brow{display:grid;grid-template-columns:5.2em minmax(0,1fr) 5.4em;gap:10px;align-items:center;margin-top:12px;font-size:15px}
+.brow .t{position:relative;height:30px}
+.brow .f{position:absolute;inset:0 auto 0 0;border-radius:0 5px 5px 0}
+.brow .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.f.g{background:var(--gold);box-shadow:inset 0 0 0 1px var(--goldedge)}
+.f.k{background:var(--now)}
+.mark{position:absolute;top:-5px;bottom:-5px;width:0;border-left:3px dashed var(--fan)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fan);cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--fan);outline-offset:2px}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 20px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;margin-top:12px}
+button:focus-visible{outline:3px solid var(--fan);outline-offset:2px}
+button[disabled]{opacity:.4;cursor:default}
+.out{min-height:3.2em;margin-top:10px;font-size:17px}
+.out b{font-weight:600}
+.out a{color:inherit;font-weight:600}
+.ringwrap{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;margin-top:10px}
+.ringwrap svg{display:block;width:120px;height:120px}
+.ring{fill:var(--seat);stroke:var(--seatedge)}
+.core{fill:var(--fan);transition:r .25s}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
 a.card{display:block;color:inherit;text-decoration:none;border-top:6px solid var(--c);padding-top:16px}
 a.card:hover h2,a.card:focus-visible h2{text-decoration:underline}
-a.card h2{font-size:clamp(28px,3.4vw,38px)}
-a.card p{color:var(--mute);margin:.5em 0}
+a.card p{color:var(--mute)}
 a.card span{font-weight:600}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule);margin-top:56px;padding-top:16px}
+@media(prefers-reduced-motion:reduce){.core{transition:none}}
 </style>
 </head>
 <body>
 <main>
  <h1>Full court, empty seats</h1>
  <p class="by">Two data stories on women's college basketball crowds · By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
+
+ <h2 style="margin-bottom:18px">Before you read: make two guesses</h2>
+ <div class="games">
+  <section class="game" style="--c:var(--gold)" aria-labelledby="g1h">
+   <h2 id="g1h"><small>Guess 1</small>Iowa's road crowds after Caitlin Clark</h2>
+   <p>In 2023–24, Clark's final season, Iowa's games at nine road arenas drew 113,438 fans. Two years later Iowa played at the same nine arenas. How many came?</p>
+   <div class="brow"><span>2023–24</span><div class="t"><div class="f g" style="width:84.03%"></div></div><span class="v">113,438</span></div>
+   <div class="brow"><label for="g1">Your guess</label><div class="t"><input id="g1" type="range" min="0" max="135000" step="1000" value="113000" aria-describedby="g1v"></div><span class="v" id="g1v">113,000</span></div>
+   <div class="brow" id="g1real" hidden><span>2025–26</span><div class="t"><div class="f k" id="g1bar" style="width:0"></div><div class="mark" id="g1mark"></div></div><span class="v">60,808</span></div>
+   <button id="g1b" type="button">Show me</button>
+   <p class="out" id="g1o" aria-live="polite"></p>
+  </section>
+
+  <section class="game" style="--c:var(--fan)" aria-labelledby="g2h">
+   <h2 id="g2h"><small>Guess 2</small>How full is the typical arena?</h2>
+   <p>Across 4,993 Division I women's home games in 2025–26, what share of the arena's seats did the typical (median) game fill?</p>
+   <div class="ringwrap">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><circle class="core" id="g2core" cx="60" cy="60" r="39.6"/></svg>
+    <div>
+     <label for="g2">Your guess: <b id="g2v">50%</b> full</label>
+     <input id="g2" type="range" min="0" max="100" step="1" value="50">
+    </div>
+   </div>
+   <button id="g2b" type="button">Show me</button>
+   <p class="out" id="g2o" aria-live="polite"></p>
+  </section>
+ </div>
+
  <div class="cards">
-  <a class="card" href="last-march/" style="--c:#ffcd00">
+  <a class="card" href="last-march/" style="--c:var(--gold)">
    <h2>The Last March</h2>
-   <p>A Minard-style map of Iowa's road crowds in Caitlin Clark's final season and two years later: road crowds fell 46%, the home crowd never left.</p>
+   <p>A Minard-style map of Iowa's road crowds in Caitlin Clark's final season and two years later: road crowds fell 46% while the hosts' own crowds fell 4%, and the home crowd never left.</p>
    <span>Open the map →</span>
   </a>
-  <a class="card" href="empty-seats/" style="--c:#e8590c">
+  <a class="card" href="empty-seats/" style="--c:var(--fan)">
    <h2>27 Million Empty Seats</h2>
-   <p>Every Division I arena drawn by how full it was in 2025–26: a 17%-full typical game, the schools that sell out, and the scheduling myth hiding in the data.</p>
+   <p>Every Division I arena drawn by how full it was in 2025–26: a 17%-full typical game, the schools that sell out, a scheduling myth, and a playbook.</p>
    <span>Open the arenas →</span>
   </a>
  </div>
- <footer>Data: NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse), provided for Purdue Love Data Week. Analysis code in this repository.</footer>
+ <footer>Data: NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse), provided for Purdue Love Data Week. <a href="https://github.com/woo-elliot/ncaa-wbb-viz" style="color:inherit">Analysis code on GitHub</a>.</footer>
 </main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const MAX = 135000, REAL1 = 60808, REAL2 = 17;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('g1').addEventListener('input', e => { $('g1v').textContent = fmt(+e.target.value); });
+$('g1b').addEventListener('click', () => {
+  const g = +$('g1').value, off = g - REAL1;
+  $('g1real').hidden = false;
+  $('g1mark').style.left = (g / MAX * 100).toFixed(2) + '%';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $('g1bar').style.transition = still ? 'none' : 'width .8s ease-out';
+    $('g1bar').style.width = (REAL1 / MAX * 100).toFixed(2) + '%';
+  }));
+  const b = document.createElement('b');
+  b.textContent = Math.abs(off) <= 6000 ? 'Close. ' : off > 0 ? `You guessed ${fmt(off)} too many. ` : `You guessed ${fmt(-off)} too few. `;
+  const a = document.createElement('a'); a.href = 'last-march/'; a.textContent = 'See where they went →';
+  $('g1o').replaceChildren(b, "60,808 came: a 46% drop, while those hosts' own crowds fell only 4%. ", a);
+  $('g1b').disabled = true; $('g1').disabled = true;
+});
+
+const setRing = v => { $('g2core').setAttribute('r', (56 * Math.sqrt(v / 100)).toFixed(2)); $('g2v').textContent = v + '%'; };
+$('g2').addEventListener('input', e => setRing(+e.target.value));
+$('g2b').addEventListener('click', () => {
+  const g = +$('g2').value;
+  setRing(REAL2);
+  document.querySelector('label[for=g2]').replaceChildren(`Your guess: ${g}%. The ring now shows the real figure: 17%.`);
+  const b = document.createElement('b');
+  b.textContent = Math.abs(g - REAL2) <= 4 ? 'Close. ' : `You guessed ${g}%. `;
+  const a = document.createElement('a'); a.href = 'empty-seats/'; a.textContent = 'See every arena →';
+  $('g2o').replaceChildren(b, 'The typical game was 17% full: 27.5 million seats went unsold. UConn and Iowa filled nearly 100%. ', a);
+  $('g2b').disabled = true; $('g2').disabled = true;
+});
+}
+</script>
 </body>
 </html>
