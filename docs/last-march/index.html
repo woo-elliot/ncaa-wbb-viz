@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last March</title>
+<meta name="claude:search" content="A data story about Iowa women's basketball crowds before and after Caitlin Clark. A Minard-style flow map draws a gold ribbon for each 2023–24 road crowd and a black ribbon for the same arena in 2025–26, followed by arena-by-arena comparisons and Iowa's sold-out home attendance. Also known as a flow map, attendance analysis, or NCAA women's basketball visualization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--land:light-dark(#ececea,#242424);--line:light-dark(#ffffff,#121212);--rule:light-dark(#dcdcdc,#333);--gold:#ffcd00;--goldedge:light-dark(#b08c00,#ffcd00);--now:light-dark(#141414,#f2f2f2);--pre:light-dark(#b9b9b9,#5a5a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3.4vw,38px);max-width:30ch}
+p{max-width:68ch;margin:.6em 0}
+.dek{font-size:18px;color:var(--mute);margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin:26px 0 8px;border-top:2px solid var(--ink);padding-top:16px}
+.fig b{display:block;font:700 clamp(30px,4vw,44px)/1 "Barlow Condensed",sans-serif}
+.fig span{color:var(--mute);font-size:15px}
+.arrow{color:var(--mute);font-weight:600}
+#map{position:relative;margin-top:18px}
+#mapsvg{display:block;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--mute);margin-top:6px}
+.sw{display:inline-block;width:26px;height:10px;vertical-align:middle;margin-right:7px;border-radius:2px}
+.sw.g{background:var(--gold);box-shadow:0 0 0 1px var(--goldedge)}.sw.b{background:var(--now)}
+.state{fill:var(--land);stroke:var(--line);stroke-width:1}
+.rg{stroke:var(--gold)}.rge{stroke:var(--goldedge)}.rb{stroke:var(--now)}
+.cg{fill:var(--gold);stroke:var(--goldedge)}.cb{fill:var(--now)}
+.lab{font:600 14px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lab .n{font-weight:500;fill:var(--mute)}
+.hit{stroke:transparent;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 4px 18px rgba(0,0,0,.15);padding:10px 12px;font-size:14px;line-height:1.4;min-width:190px;max-width:260px;border-radius:6px;opacity:0;transition:opacity .12s}
+.tip strong{display:block;font-size:15px}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.rows{margin-top:22px;display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row .nm{font-weight:600;line-height:1.2}
+.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.trk{position:relative;height:26px}
+.trk .ln{position:absolute;top:12px;height:3px;background:var(--pre)}
+.trk .d{position:absolute;top:5px;width:16px;height:16px;margin-left:-8px;border-radius:50%}
+.trk .d.g{background:var(--gold);box-shadow:0 0 0 1.5px var(--goldedge)}
+.trk .d.b{background:var(--now);box-shadow:0 0 0 2px var(--bg)}
+.trk .tk{position:absolute;top:1px;width:2px;height:24px;margin-left:-1px;background:var(--mute)}
+.pct{text-align:right;font:700 18px "Barlow Condensed",sans-serif}
+.axis{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.2em;gap:12px;font-size:13px;color:var(--mute)}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px 56px;margin-top:8px}
+.bars{margin-top:16px;display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:3.6em minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:14px}
+.bar .t{position:relative;height:18px}
+.bar .f{height:100%;border-radius:0 4px 4px 0}
+.bar .f.pre{background:var(--pre)}.bar .f.cl{background:var(--gold);box-shadow:inset 0 0 0 1px var(--goldedge)}.bar .f.post{background:var(--now)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.cap{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.by{font-size:14px;color:var(--mute);margin:0 0 14px}
+.foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+.foot p{max-width:90ch}
+@media(max-width:560px){.lab .n{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.6em}.axis{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.6em}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <p class="by">By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
+  <h1>Two years after Caitlin Clark, Iowa's road crowds fell by half. Its home crowd never left.</h1>
+  <p class="dek">In 2023–24, Clark's final season, 10 of Iowa's 11 road arenas were at least 98% full. In 2025–26, Iowa returned to nine of the same arenas. Each ribbon below is one road trip: its width is the crowd.</p>
+  <div class="figs">
+   <div class="fig"><b>113,438 <span class="arrow">→</span> 60,808</b><span>fans at the same nine road arenas, 2023–24 vs 2025–26 (−46%)</span></div>
+   <div class="fig"><b>14,998 <span class="arrow">→</span> 14,996</b><span>Iowa's average home crowd. Carver-Hawkeye seats 15,056: full both seasons</span></div>
+   <div class="fig"><b>6,163</b><span>Iowa's average home crowd in 2018–19, before Clark arrived</span></div>
+  </div>
+  <div id="map" aria-label="Flow map of Iowa road crowds">
+   <svg id="mapsvg" role="img" aria-label="Ribbons from Iowa City to eleven road arenas; gold width is the 2023–24 crowd, black width the 2025–26 crowd at the same arena."></svg>
+   <div class="tip" id="tip"></div>
+  </div>
+  <div class="legend">
+   <span><i class="sw g"></i>2023–24 crowd, Clark's final season</span>
+   <span><i class="sw b"></i>2025–26 crowd, same arena</span>
+   <span>Ribbon width = fans in the building. Gold left showing = fans who stopped coming.</span>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="arenas">
+ <div class="wrap">
+  <h2>Arena by arena: at Purdue and Maryland, Iowa now draws below the host's usual crowd</h2>
+  <p>Each row runs from the 2023–24 crowd when Iowa visited (gold dot) to the 2025–26 crowd (plain dot). The grey tick is the host's typical home crowd in 2025–26: its median, excluding the Iowa game.</p>
+  <div class="axis" aria-hidden="true"><div></div><div><span>0</span><span>5,000</span><span>10,000</span><span>15,000</span><span>20,000</span></div><div></div></div>
+  <div class="rows" id="rows"></div>
+ </div>
+</section>
+
+<section class="band" id="afterglow">
+ <div class="wrap two">
+  <div id="homecard">
+   <h2>Iowa City kept the fans: every home game since 2023–24 has been full</h2>
+   <p>Average regular-season home crowd by season. The dashed line is Carver-Hawkeye Arena's 15,056 seats.</p>
+   <div class="bars" id="home"></div>
+  </div>
+  <div id="liftcard">
+   <h2>On the road, the pull faded but stayed above the old normal</h2>
+   <p>Iowa's road crowds as a multiple of each host's typical crowd that season (median across Iowa's road games).</p>
+   <div class="bars" id="lift"></div>
+  </div>
+ </div>
+ <div class="wrap key">
+  <span><i style="background:var(--pre)"></i>Before Clark</span>
+  <span><i style="background:var(--gold);box-shadow:inset 0 0 0 1px var(--goldedge)"></i>Clark's four seasons (2020–21 to 2023–24)</span>
+  <span><i style="background:var(--now)"></i>After Clark</span>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <p><b>Method.</b> Attendance as reported in ESPN game records (NCAA Women's Basketball Data Files 2026, via SportsDataverse). Regular-season games only; neutral-site games excluded. A host's "typical crowd" is the median attendance of its home games that season, excluding the Iowa game. Ohio State and Minnesota were not on Iowa's 2025–26 road schedule, so they show 2023–24 only. 2020–21 attendance was limited by COVID-19.</p>
+  <p><b>Form.</b> After Charles Minard's 1869 map of Napoleon's Russian campaign, where the width of a band is the number of people: light for the advance, black for the retreat.</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const fmt = d3.format(',');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (a, b) => Math.round((b / a - 1) * 100);
+const seasonLabel = s => `${s - 1}–${String(s).slice(2)}`;
+const tip = document.getElementById('tip');
+
+function rowsHTML(D) {
+  const max = 20000, x = v => (v / max * 100).toFixed(2) + '%';
+  const both = D.stops.filter(s => s.a26).sort((a, b) => pct(a.a24, a.a26) - pct(b.a24, b.a26));
+  const only = D.stops.filter(s => !s.a26);
+  const row = s => {
+    const lo = Math.min(s.a24, s.a26 ?? s.a24), hi = Math.max(s.a24, s.a26 ?? s.a24);
+    return `<div class="row" title="${esc(s.opp)}: ${fmt(s.a24)} in 2023–24${s.a26 ? ', ' + fmt(s.a26) + ' in 2025–26; host typical ' + fmt(Math.round(s.m26)) : ''}">
+      <div class="nm">${esc(s.opp)}<small>${fmt(s.a24)}${s.a26 ? ' → ' + fmt(s.a26) : ' · no 2025–26 visit'}</small></div>
+      <div class="trk">
+        ${s.a26 ? `<div class="ln" style="left:${x(lo)};width:calc(${x(hi)} - ${x(lo)})"></div><div class="tk" style="left:${x(s.m26)}"></div>` : ''}
+        <div class="d g" style="left:${x(s.a24)}"></div>
+        ${s.a26 ? `<div class="d b" style="left:${x(s.a26)}"></div>` : ''}
+      </div>
+      <div class="pct">${s.a26 ? (pct(s.a24, s.a26) > 0 ? '+' : '−') + Math.abs(pct(s.a24, s.a26)) + '%' : '—'}</div>
+    </div>`;
+  };
+  document.getElementById('rows').innerHTML = both.concat(only).map(row).join('');
+}
+
+function era(s) { return s < 2021 ? 'pre' : s <= 2024 ? 'cl' : 'post'; }
+
+function barsHTML(D) {
+  const cap = D.home.cap, mx = 16000;
+  document.getElementById('home').innerHTML = D.homeAvg.map(h => `<div class="bar">
+    <span>${seasonLabel(h.season)}</span>
+    <div class="t"><div class="f ${era(h.season)}" style="width:${(h.avg / mx * 100).toFixed(2)}%"></div><div class="cap" style="left:${(cap / mx * 100).toFixed(2)}%"></div></div>
+    <span class="v">${h.season === 2021 ? fmt(h.avg) + '*' : fmt(h.avg)}</span></div>`).join('') +
+    '<p style="font-size:13px;color:var(--mute);margin:6px 0 0">* 2020–21: COVID-19 limits on fans.</p>';
+  const lm = 3.2;
+  document.getElementById('lift').innerHTML = D.lift.map(l => l.season === 2021
+    ? `<div class="bar"><span>${seasonLabel(l.season)}</span><div class="t" style="font-size:13px;color:var(--mute);line-height:18px">no fans (COVID-19)</div><span class="v">—</span></div>`
+    : `<div class="bar"><span>${seasonLabel(l.season)}</span>
+      <div class="t"><div class="f ${era(l.season)}" style="width:${(l.median / lm * 100).toFixed(2)}%"></div><div class="cap" style="left:${(1 / lm * 100).toFixed(2)}%"></div></div>
+      <span class="v">${l.median.toFixed(2)}×</span></div>`).join('') +
+    '<p style="font-size:13px;color:var(--mute);margin:6px 0 0">Dashed line: 1.0×, the host\'s usual crowd.</p>';
+}
+
+function drawMap(D, us) {
+  const svg = d3.select('#mapsvg');
+  const W = svg.node().clientWidth;
+  if (!W) return;
+  const H = Math.round(Math.max(340, Math.min(W * 0.6, 640)));
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  svg.selectAll('*').remove();
+  const narrow = W < 560;
+  const pts = { type: 'MultiPoint', coordinates: [[D.home.lon, D.home.lat], ...D.stops.map(s => [s.lon, s.lat])] };
+  const padX = narrow ? 40 : Math.max(90, W * 0.1), padY = narrow ? 44 : 64;
+  const proj = d3.geoAlbers().rotate([88, 0]).center([0, 41]).parallels([38, 45])
+    .fitExtent([[padX, padY], [W - padX, H - padY]], pts);
+  const path = d3.geoPath(proj);
+  svg.append('g').selectAll('path').data(topojson.feature(us, us.objects.states).features)
+    .join('path').attr('class', 'state').attr('d', path);
+
+  const k = Math.min(W, 960) * (narrow ? 0.06 : 0.05) / 18660;  // px of ribbon per fan
+  const h = proj([D.home.lon, D.home.lat]);
+  const rHome = k * D.homeAvg.find(d => d.season === 2024).avg / 2;
+  const order = D.stops.slice().sort((a, b) => b.a24 - a.a24);
+  const g = svg.append('g'), labs = [];
+  for (const s of order) {
+    const p = proj([s.lon, s.lat]);
+    const dx = p[0] - h[0], dy = p[1] - h[1], L = Math.hypot(dx, dy) || 1;
+    // bend each ribbon to the left of its heading, like a flight path, so neighbours separate
+    const c = [h[0] + dx / 2 + (dy / L) * L * 0.2, h[1] + dy / 2 - (dx / L) * L * 0.2];
+    const cl = Math.hypot(c[0] - h[0], c[1] - h[1]) || 1;
+    const st = [h[0] + (c[0] - h[0]) / cl * rHome, h[1] + (c[1] - h[1]) / cl * rHome];
+    const d = `M${st[0]},${st[1]}Q${c[0]},${c[1]} ${p[0]},${p[1]}`;
+    const tl = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1, ux = (p[0] - c[0]) / tl, uy = (p[1] - c[1]) / tl;
+    const w24 = k * s.a24, w26 = s.a26 ? k * s.a26 : 0;
+    const grp = g.append('g');
+    const ln = (cls, w) => grp.append('path').attr('class', cls).attr('d', d).attr('fill', 'none').attr('stroke-width', w);
+    ln('rge', w24 + 2); ln('rg', w24);
+    grp.append('circle').attr('class', 'cg').attr('cx', p[0]).attr('cy', p[1]).attr('r', w24 / 2).attr('stroke-width', 1);
+    if (w26) { ln('rb', w26); grp.append('circle').attr('class', 'cb').attr('cx', p[0]).attr('cy', p[1]).attr('r', w26 / 2); }
+    ln('hit', Math.max(w24, 22));
+    grp.on('pointerenter pointermove', ev => showTip(ev, s)).on('pointerleave', () => tip.style.opacity = 0);
+    const off = w24 / 2 + 8;
+    labs.push({ s, x: p[0] + ux * off, y: p[1] + uy * off, ux, uy });
+  }
+  // home disk: both seasons full, so the 2025-26 disk covers the 2023-24 one
+  svg.append('circle').attr('class', 'cg').attr('cx', h[0]).attr('cy', h[1]).attr('r', rHome + 2).attr('stroke-width', 1);
+  svg.append('circle').attr('class', 'cb').attr('cx', h[0]).attr('cy', h[1]).attr('r', k * D.homeAvg.find(d => d.season === 2026).avg / 2);
+  labs.push({ s: null, x: h[0], y: h[1] + rHome + 8, ux: 0, uy: 1 });
+  const top = svg.append('g');
+  for (const l of labs) {
+    const anchor = l.ux > 0.25 ? 'start' : l.ux < -0.25 ? 'end' : 'middle';
+    const t = top.append('text').attr('class', 'lab').attr('x', l.x).attr('y', l.y + (l.uy > 0.5 ? 12 : l.uy < -0.5 ? -16 : -2)).attr('text-anchor', anchor);
+    const s = l.s;
+    t.append('tspan').text(s ? s.opp : 'Iowa City');
+    if (W >= 820 || !s) t.append('tspan').attr('class', 'n').attr('x', l.x).attr('dy', 16)
+      .text(!s ? 'home: full, both seasons' : s.a26 ? `${fmt(s.a24)} → ${fmt(s.a26)}` : `${fmt(s.a24)} · no 2025–26 visit`);
+    const bb = t.node().getBBox();
+    const shift = bb.x < 4 ? 4 - bb.x : bb.x + bb.width > W - 4 ? W - 4 - bb.x - bb.width : 0;
+    if (shift) t.attr('transform', `translate(${shift},0)`);
+  }
+}
+
+function showTip(ev, s) {
+  tip.replaceChildren();
+  const add = (tag, txt, cls) => { const e = document.createElement(tag); e.textContent = txt; if (cls) e.className = cls; tip.append(e); return e; };
+  add('strong', `at ${s.opp}`);
+  add('div', s.venue).style.color = 'var(--mute)';
+  const line = (a, b) => { const r = document.createElement('div'); r.className = 'r'; const x = document.createElement('span'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; r.append(x, y); tip.append(r); };
+  line('2023–24', `${fmt(s.a24)} (${(s.a24 / s.m24).toFixed(1)}× usual)`);
+  if (s.a26) { line('2025–26', `${fmt(s.a26)} (${(s.a26 / s.m26).toFixed(1)}× usual)`); line('Change', `${pct(s.a24, s.a26) > 0 ? '+' : '−'}${Math.abs(pct(s.a24, s.a26))}%`); }
+  else add('div', 'Not on the 2025–26 road schedule');
+  const box = document.getElementById('map').getBoundingClientRect();
+  let x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
+  if (x + 260 > box.width) x = Math.max(0, ev.clientX - box.left - 270);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1;
+}
+
+Promise.all([fetch('march.json').then(r => r.json()), fetch('states-10m.json').then(r => r.json())])
+  .then(([D, us]) => {
+    rowsHTML(D); barsHTML(D);
+    const ro = new ResizeObserver(() => drawMap(D, us));
+    ro.observe(document.getElementById('mapsvg'));
+  })
+  .catch(() => { document.getElementById('map').textContent = 'The map data could not be loaded.'; });
+}
+</script>
+</body>
+</html>

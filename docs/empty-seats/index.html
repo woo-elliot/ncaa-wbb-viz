@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 Million Empty Seats</title>
+<meta name="claude:search" content="A data story on empty seats in NCAA women's college basketball arenas in 2025–26. Every arena is drawn as a ring sized by its capacity with an orange core sized by its average crowd, in one packed-bubble field and in small multiples by conference, followed by rankings of the fullest and emptiest arenas and a scheduling check. Also known as a packed bubble chart, attendance analysis, or capacity utilization study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--seat:light-dark(#e6e6e3,#343434);--seatedge:light-dark(#c4c4c0,#555555);--rule:light-dark(#dcdcdc,#333);--fan:light-dark(#e8590c,#ff7a2e);--pale:light-dark(#b9b9b9,#5a5a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,38px);max-width:30ch}
+h3{font-size:20px}
+p{max-width:68ch;margin:.6em 0}
+.dek{font-size:18px;color:var(--mute);margin-top:14px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;gap:16px;margin-top:24px;border-top:2px solid var(--ink);padding-top:16px}
+.fig b{display:block;font:700 clamp(30px,4vw,44px)/1 "Barlow Condensed",sans-serif}
+.fig span{color:var(--mute);font-size:15px}
+.fig b em{font-style:normal;color:var(--fan)}
+#field{position:relative}
+#fieldsvg{display:block;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--mute);margin-top:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:7px}
+.sw.s{background:var(--seat);box-shadow:inset 0 0 0 1px var(--seatedge)}.sw.f{background:var(--fan)}
+.ring{fill:var(--seat);stroke:var(--seatedge);stroke-width:.8}
+.core{fill:var(--fan)}
+.hit{fill:transparent;cursor:pointer}
+.lab.pu{fill:var(--fan)}
+.lab{font:600 13px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 4px 18px rgba(0,0,0,.15);padding:10px 12px;font-size:14px;line-height:1.4;min-width:190px;max-width:260px;border-radius:6px;opacity:0;transition:opacity .12s;z-index:2}
+.tip strong{display:block;font-size:15px}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:28px 24px;margin-top:22px;align-items:end}
+.card{position:relative}
+.card svg{display:block;margin:0 auto}
+.card h3{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:8px;margin-top:6px}
+.card h3 span{font:600 15px Barlow,sans-serif;color:var(--mute)}
+.card p{font-size:14px;color:var(--mute);margin:2px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px 56px}
+.bars{margin-top:16px;display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.bar .nm{font-weight:600;line-height:1.15}
+.bar .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar .t{height:18px;background:var(--seat);border-radius:0 4px 4px 0}
+.bar .f{height:100%;background:var(--fan);border-radius:0 4px 4px 0}
+.bar .f.g{background:var(--pale)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute)}
+.by{font-size:14px;color:var(--mute);margin:0 0 14px}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 40px;margin-top:18px}
+.moves h3{border-top:2px solid var(--fan);padding-top:10px}
+.moves p{color:var(--ink);font-size:16px}
+.purdue{margin-top:24px;font-size:17px}
+.foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+.foot p{max-width:90ch}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <p class="by">By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
+   <h1>Women's college basketball left 27.5 million seats empty last season</h1>
+   <p class="dek">The typical 2025–26 game filled 17% of its arena. Yet UConn and Iowa sold out nearly every night, so the demand exists. Each ring is one Division I home arena, sized by its seats; the orange core is the average crowd.</p>
+   <div class="figs">
+    <div class="fig"><b>27.5M of 36.4M</b><span>seats went unsold across 4,993 home games with reported attendance</span></div>
+    <div class="fig"><b>17%</b><span>how full the typical (median) game was</span></div>
+    <div class="fig"><b>2 in 100</b><span>games were at least 90% full</span></div>
+   </div>
+  </div>
+  <div>
+   <div id="field"><svg id="fieldsvg" role="img" aria-label="Packed bubbles: one ring per arena sized by capacity, with an orange core sized by average crowd. Most cores are small; UConn and Iowa are almost solid orange."></svg><div class="tip" id="tip"></div></div>
+   <div class="legend"><span><i class="sw s"></i>Empty seats</span><span><i class="sw f"></i>Average crowd</span><span>Ring area = arena capacity</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="leaders">
+ <div class="wrap two">
+  <div id="fullest">
+   <h2>Eight schools fill at least three-quarters of their arena</h2>
+   <p>Average share of seats filled per home game, 2025–26 (arenas with 5,000+ seats).</p>
+   <div class="bars" id="top"></div>
+  </div>
+  <div id="emptiest">
+   <h2>The most empty seats are in big arenas that power schools can't fill</h2>
+   <p>Total unsold seats over the season. Syracuse plays in a 35,446-seat dome.</p>
+   <div class="bars" id="empty"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="conferences">
+ <div class="wrap">
+  <h2>Every conference, every arena: the SEC and Big Ten fill the most, but even they leave over half their seats empty</h2>
+  <p>Same rings, grouped by 2025–26 conference and drawn to one scale. Conferences are ordered by total seats; the percentage is the average share of seats filled.</p>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" id="schedule">
+ <div class="wrap two">
+  <div>
+   <h2>Sunday looks like the best day to play. It isn't.</h2>
+   <p>Across all 2025–26 games, Sunday's median crowd is twice Saturday's. That's because big programs play on Sundays more often. Compare each team with its own typical crowd and Saturday comes out on top: a textbook case of Simpson's paradox.</p>
+  </div>
+  <div class="two" style="gap:28px">
+   <div><h3>All games: median crowd</h3><div class="bars" id="dowraw"></div></div>
+   <div><h3>Same team: vs its own typical crowd</h3><div class="bars" id="dowrel"></div><p class="note">2022–23 to 2025–26. 100% = the team's median home crowd that season.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="playbook">
+ <div class="wrap">
+  <h2>The playbook: three moves the data supports</h2>
+  <div class="moves">
+   <div><h3>Schedule for Saturday</h3><p>Against a team's own typical crowd, Saturday games draw 7% more and Tuesday games 9% less. Moving weeknight games to weekends is the cheapest attendance gain available.</p></div>
+   <div><h3>Right-size the room</h3><p>Syracuse sells 9% of a 35,446-seat dome; Pittsburgh 6% of 12,508. A curtained upper bowl or a smaller campus gym turns a 9%-full arena into a loud, nearly full one.</p></div>
+   <div><h3>Build the home base while the star is there</h3><p>Iowa's road draw faded after Caitlin Clark left, but Carver-Hawkeye has stayed full (14,996 a game). The home crowd she built has outlasted her.</p></div>
+  </div>
+  <p class="purdue"><b>Closer to home:</b> Purdue's Mackey Arena averaged 5,125 fans for 14,804 seats in 2025–26: 35% full, 65th of 345 arenas, with 165,000 seats unsold over the season.</p>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <p><b>Method.</b> NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse). 2025–26 regular-season home games with reported attendance; neutral sites excluded. Capacity is each venue's largest listed capacity, since ESPN stopped listing capacity after 2022–23. A game's fill is capped at 100%. Attendance is as reported by schools, and reporting practices vary. Arenas shown host five or more home games; a team's main arena only.</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const fmt = d3.format(','), pctf = v => Math.round(v * 100) + '%';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tip = document.getElementById('tip');
+const shortM = v => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.round(v / 1e3) + 'K';
+
+function showTip(ev, v, host) {
+  tip.replaceChildren();
+  const add = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; tip.append(e); return e; };
+  add('strong', v.team);
+  add('div', `${v.venue} · ${v.conf}`).style.color = 'var(--mute)';
+  const line = (a, b) => { const r = document.createElement('div'); r.className = 'r'; const x = document.createElement('span'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; r.append(x, y); tip.append(r); };
+  line('Seats', fmt(v.cap)); line('Average crowd', fmt(v.avg)); line('Filled', pctf(v.fill)); line('Empty seats, season', fmt(v.empty));
+  const box = host.getBoundingClientRect(), tw = 270;
+  let x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
+  if (x + tw > box.width) x = Math.max(0, ev.clientX - box.left - tw);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1;
+  if (tip.parentNode !== host) host.append(tip);
+}
+
+function bubbles(sel, nodes, host, labels) {
+  const g = sel.append('g').selectAll('g').data(nodes).join('g').attr('transform', d => `translate(${d.x},${d.y})`);
+  g.append('circle').attr('class', 'ring').attr('r', d => d.r);
+  g.append('circle').attr('class', 'core').attr('r', d => d.r * Math.sqrt(d.v.fill));
+  g.append('circle').attr('class', 'hit').attr('r', d => Math.max(d.r, 6))
+    .on('pointerenter pointermove', (ev, d) => showTip(ev, d.v, host)).on('pointerleave', () => tip.style.opacity = 0);
+  if (labels) sel.append('g').selectAll('text').data(nodes.filter(d => labels.includes(d.v.team))).join('text')
+    .attr('class', d => d.v.team === 'Purdue' ? 'lab pu' : 'lab').attr('text-anchor', 'middle').attr('x', d => d.x).attr('y', d => d.y - d.r - 5).text(d => d.v.team);
+}
+
+function drawField(D) {
+  const svg = d3.select('#fieldsvg'), W = svg.node().clientWidth;
+  if (!W) return;
+  const H = Math.round(W * 0.82);
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).selectAll('*').remove();
+  const m = 22, root = d3.pack().size([W - 2 * m, H - 2 * m]).padding(1.5)(d3.hierarchy({ children: D.venues }).sum(d => d.cap || 0));
+  const nodes = root.leaves().map(n => ({ x: n.x + m, y: n.y + m, r: n.r, v: n.data }));
+  bubbles(svg, nodes, document.getElementById('field'), W > 420 ? ['UConn', 'Iowa', 'South Carolina', 'Syracuse', 'Texas', 'LSU', 'Tennessee', 'Purdue'] : ['UConn', 'Iowa', 'Syracuse', 'Purdue']);
+}
+
+function drawGrid(D) {
+  const grid = document.getElementById('grid');
+  const byConf = d3.groups(D.venues, v => v.conf).map(([conf, vs]) => ({ conf, vs, seats: d3.sum(vs, v => v.cap) }))
+    .sort((a, b) => b.seats - a.seats);
+  const info = Object.fromEntries(D.conf.map(c => [c.conf, c]));
+  grid.innerHTML = byConf.map((c, i) => `<div class="card" id="conf-${i}"><svg></svg><h3>${esc(c.conf)}<span>${pctf(info[c.conf]?.fill ?? d3.mean(c.vs, v => v.fill))} full</span></h3><p>${shortM(d3.sum(c.vs, v => v.empty))} empty seats · ${c.vs.length} arenas</p></div>`).join('');
+  // pack every conference at unit scale, then size so the largest cluster spans one card
+  const packs = byConf.map(c => { const n = c.vs.map(v => ({ r: Math.sqrt(v.cap), v })); d3.packSiblings(n); return { n, e: d3.packEnclose(n) }; });
+  const cardW = grid.querySelector('.card').clientWidth || 230;
+  const k = (Math.min(cardW, 300) - 8) / (2 * d3.max(packs, p => p.e.r));
+  byConf.forEach((c, i) => {
+    const { n: raw, e } = packs[i], R = Math.ceil(e.r * k) + 2;
+    const nodes = raw.map(o => ({ x: (o.x - e.x) * k + R, y: (o.y - e.y) * k + R, r: o.r * k, v: o.v }));
+    const card = document.getElementById('conf-' + i);
+    const svg = d3.select(card.querySelector('svg')).attr('width', 2 * R).attr('height', 2 * R).attr('viewBox', `0 0 ${2 * R} ${2 * R}`);
+    bubbles(svg, nodes, card, null);
+  });
+}
+
+function drawBars(D) {
+  const big = D.venues.filter(v => v.cap >= 5000).sort((a, b) => b.fill - a.fill).slice(0, 8);
+  document.getElementById('top').innerHTML = big.map(v => `<div class="bar"><div class="nm">${esc(v.team)}<small>${fmt(v.avg)} of ${fmt(v.cap)}</small></div><div class="t"><div class="f" style="width:${(v.fill * 100).toFixed(1)}%"></div></div><span class="v">${pctf(v.fill)}</span></div>`).join('');
+  const em = D.venues.slice().sort((a, b) => b.empty - a.empty).slice(0, 8), mx = em[0].empty;
+  document.getElementById('empty').innerHTML = em.map(v => `<div class="bar"><div class="nm">${esc(v.team)}<small>${pctf(v.fill)} of ${fmt(v.cap)} filled</small></div><div class="t" style="background:none"><div class="f g" style="width:${(v.empty / mx * 100).toFixed(1)}%"></div></div><span class="v">${shortM(v.empty)}</span></div>`).join('');
+  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const raw = Object.fromEntries(D.dowRaw.map(d => [d.d, d.med])), rel = Object.fromEntries(D.dowRel.map(d => [d.d, d.rel]));
+  const rmx = d3.max(Object.values(raw)), best = d3.max(Object.values(rel));
+  document.getElementById('dowraw').innerHTML = days.map(d => `<div class="bar" style="grid-template-columns:3em minmax(0,1fr) 3.6em"><span>${d.slice(0, 3)}</span><div class="t" style="background:none"><div class="f ${d === 'Sunday' ? '' : 'g'}" style="width:${(raw[d] / rmx * 100).toFixed(1)}%"></div></div><span class="v">${fmt(raw[d])}</span></div>`).join('');
+  document.getElementById('dowrel').innerHTML = days.map(d => `<div class="bar" style="grid-template-columns:3em minmax(0,1fr) 3.6em"><span>${d.slice(0, 3)}</span><div class="t" style="background:none"><div class="f ${rel[d] === best ? '' : 'g'}" style="width:${(rel[d] / 1.1 * 100).toFixed(1)}%"></div></div><span class="v">${Math.round(rel[d] * 100)}%</span></div>`).join('');
+}
+
+fetch('seats.json').then(r => r.json()).then(D => {
+  drawBars(D);
+  const ro = new ResizeObserver(() => drawField(D)); ro.observe(document.getElementById('fieldsvg'));
+  let lastW = 0; const rg = new ResizeObserver(() => { const w = document.getElementById('grid').clientWidth; if (Math.abs(w - lastW) > 40) { lastW = w; drawGrid(D); } });
+  rg.observe(document.getElementById('grid'));
+}).catch(() => { document.getElementById('field').textContent = 'The arena data could not be loaded.'; });
+}
+</script>
+</body>
+</html>

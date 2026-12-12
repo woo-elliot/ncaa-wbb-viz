@@ -1,0 +1,6 @@
+raw/
+.venv/
+geo/
+preview/
+__pycache__/
+.DS_Store

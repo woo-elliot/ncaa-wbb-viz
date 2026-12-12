@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Court, Empty Seats</title>
+<meta name="description" content="Two data stories on NCAA women's basketball attendance, by Elliot Woo for the Boiler Up, Hammer Data Challenge 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#dcdcdc,#333)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:clamp(32px,6vw,80px) max(5vw,16px)}
+h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,60px)}
+.by{color:var(--mute);margin:12px 0 36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+a.card{display:block;color:inherit;text-decoration:none;border-top:6px solid var(--c);padding-top:16px}
+a.card:hover h2,a.card:focus-visible h2{text-decoration:underline}
+a.card h2{font-size:clamp(28px,3.4vw,38px)}
+a.card p{color:var(--mute);margin:.5em 0}
+a.card span{font-weight:600}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule);margin-top:56px;padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+ <h1>Full court, empty seats</h1>
+ <p class="by">Two data stories on women's college basketball crowds · By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
+ <div class="cards">
+  <a class="card" href="last-march/" style="--c:#ffcd00">
+   <h2>The Last March</h2>
+   <p>A Minard-style map of Iowa's road crowds in Caitlin Clark's final season and two years later: road crowds fell 46%, the home crowd never left.</p>
+   <span>Open the map →</span>
+  </a>
+  <a class="card" href="empty-seats/" style="--c:#e8590c">
+   <h2>27 Million Empty Seats</h2>
+   <p>Every Division I arena drawn by how full it was in 2025–26: a 17%-full typical game, the schools that sell out, and the scheduling myth hiding in the data.</p>
+   <span>Open the arenas →</span>
+  </a>
+ </div>
+ <footer>Data: NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse), provided for Purdue Love Data Week. Analysis code in this repository.</footer>
+</main>
+</body>
+</html>
