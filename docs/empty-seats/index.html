@@ -16,8 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--seat:light-dark(#e6e6e3,#343434);--seatedge:light-dark(#c4c4c0,#555555);--rule:light-dark(#dcdcdc,#333);--fan:light-dark(#e8590c,#ff7a2e);--pale:light-dark(#b9b9b9,#5a5a5a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--seat:light-dark(#e6e6e3,#343434);--seatedge:light-dark(#c4c4c0,#555555);--rule:light-dark(#dcdcdc,#333);--fan:light-dark(#e8590c,#ff7a2e);--pale:light-dark(#b9b9b9,#5a5a5a)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -96,9 +95,17 @@ select:focus-visible{outline:3px solid var(--fan);outline-offset:2px}
 .foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
 .foot p{max-width:90ch}
 @media(prefers-reduced-motion:reduce){.tip{transition:none}}
+nav.top{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+nav.top div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:52px}
+nav.top a{color:var(--mute);text-decoration:none;font:600 15px Barlow,sans-serif;padding:12px 0;border-bottom:2px solid transparent}
+nav.top a.home{color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.top a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.top a:hover,nav.top a:focus-visible{color:var(--ink)}
+@media(min-width:900px){nav.top{position:sticky;top:0}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<nav class="top" aria-label="Stories"><div><a class="home" href="../">Full court, empty seats</a><a href="../last-march/">The Last March</a><a href="../empty-seats/" aria-current="page">27 Million Empty Seats</a></div></nav>
 <header class="band">
  <div class="wrap hero">
   <div>

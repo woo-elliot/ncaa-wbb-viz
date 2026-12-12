@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#dcdcdc,#333);--gold:#ffcd00;--goldedge:light-dark(#b08c00,#ffcd00);--now:light-dark(#141414,#f2f2f2);--fan:light-dark(#e8590c,#ff7a2e);--seat:light-dark(#e6e6e3,#343434);--seatedge:light-dark(#c4c4c0,#555)}
+:root{color-scheme:dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#dcdcdc,#333);--gold:#ffcd00;--goldedge:light-dark(#b08c00,#ffcd00);--now:light-dark(#141414,#f2f2f2);--fan:light-dark(#e8590c,#ff7a2e);--seat:light-dark(#e6e6e3,#343434);--seatedge:light-dark(#c4c4c0,#555)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -54,9 +54,17 @@ a.card p{color:var(--mute)}
 a.card span{font-weight:600}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule);margin-top:56px;padding-top:16px}
 @media(prefers-reduced-motion:reduce){.core{transition:none}}
+nav.top{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+nav.top div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:52px}
+nav.top a{color:var(--mute);text-decoration:none;font:600 15px Barlow,sans-serif;padding:12px 0;border-bottom:2px solid transparent}
+nav.top a.home{color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.top a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.top a:hover,nav.top a:focus-visible{color:var(--ink)}
+@media(min-width:900px){nav.top{position:sticky;top:0}}
 </style>
 </head>
 <body>
+<nav class="top" aria-label="Stories"><div><a class="home" href="./">Full court, empty seats</a><a href="last-march/">The Last March</a><a href="empty-seats/">27 Million Empty Seats</a></div></nav>
 <main>
  <h1>Full court, empty seats</h1>
  <p class="by">Two data stories on women's college basketball crowds · By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
