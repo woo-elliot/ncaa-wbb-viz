@@ -35,7 +35,7 @@ for s in [2022, 2023, 2024, 2025]:
         t = r.team_id
         if t not in home.index or pd.isna(home.at[t, s]) or pd.isna(home.at[t, s+1]): continue
         rd = lambda y: round(float(road.at[t, y])) if t in road.index and not pd.isna(road.at[t, y]) else None
-        rows.append(dict(season=s, team=r.team, name=r['name'], ppg=float(r.ppg), stayed=bool(r.stayed),
+        rows.append(dict(season=s, tid=t, team=r.team, name=r['name'], ppg=float(r.ppg), stayed=bool(r.stayed),
           h0=float(home.at[t, s]), h1=float(home.at[t, s+1]),
           rel=float(np.log(home.at[t, s+1] / home.at[t, s]) - sport), r0=rd(s), r1=rd(s+1)))
 d = pd.DataFrame(rows).sort_values(['season', 'team', 'name'], kind='stable').reset_index(drop=True)
@@ -78,6 +78,55 @@ D = dict(
   scissors=sc,
   stars=[dict(name=r['name'], team=r.team, season=int(r.season), ppg=round(r.ppg, 1), stayed=r.stayed,
               h0=round(r.h0), h1=round(r.h1), pct=round(float(r.pct), 4), r0=r.r0, r1=r.r1) for _, r in stars.iterrows()])
+# ---- arc: crowds in the seasons around a departing star's final season, net of sport-wide growth
+# index of the whole sport: chained median of each team's year-over-year log change
+idx = {2022: 0.0}
+for y in range(2023, 2027): idx[y] = idx[y - 1] + float(np.nanmedian(np.log(home[y] / home[y - 1])))
+KS = [-2, -1, 0, 1]
+lines = []
+for _, r in big[(~big.stayed) & big.season.between(2023, 2025)].iterrows():
+    t, L = r.tid, int(r.season)
+    base = np.log(home.at[t, L]) - idx[L]
+    pts = {}
+    for k in KS:
+        y = L + k
+        if y in idx and y in home.columns and not pd.isna(home.at[t, y]):
+            pts[k] = round(float(np.exp(np.log(home.at[t, y]) - idx[y] - base)), 4)
+    lines.append(dict(name=r['name'], team=r.team, last=L, pts=pts))
+arc = []
+for k in KS:
+    x = np.array([l['pts'][k] for l in lines if k in l['pts']])
+    lo, hi = (np.percentile([np.median(rng.choice(x, len(x))) for _ in range(2000)], [10, 90]) if k else (1.0, 1.0))
+    arc.append(dict(k=k, n=int(len(x)), med=round(float(np.median(x)), 4), lo80=round(float(lo), 4), hi80=round(float(hi), 4)))
+D['arc'] = dict(lines=lines, med=arc)
+
+# ---- biographies: home crowd and road draw by season for well-known stars
+g2 = con.execute(f"""select season, home_id, away_id, attendance a from '{raw}/games.parquet'
+  where season_type=2 and not neutral_site and attendance>0 and attendance<60000 and season>=2020 and season<>2021""").fetchdf()
+g2 = g2[g2.groupby(['home_id', 'season']).a.transform('size') >= 5].copy()
+g2['usual'] = g2.groupby(['home_id', 'season'], group_keys=False).a.apply(others_median)
+g2['extra'] = g2.a - g2.usual
+home2 = g2.groupby(['home_id', 'season']).a.median().unstack()
+road2 = g2.groupby(['away_id', 'season']).extra.mean().unstack()
+road2n = g2.groupby(['away_id', 'season']).extra.size().unstack()
+PICK = [(['Caitlin Clark'], 'Iowa'), (['JuJu Watkins'], 'USC'), (['Elizabeth Kitley'], 'Virginia Tech'),
+        (['Alissa Pili'], 'Utah'), (['Maddy Siegrist', 'Lucy Olsen'], 'Villanova'), (['Angel Reese'], 'LSU'),
+        (['Mackenzie Holmes'], 'Indiana'), (['Paige Bueckers'], 'UConn'), (['Audi Crooks'], 'Iowa State')]
+bios = []
+for names, tm in PICK:
+    mine = p[p.name.isin(names) & (p.team == tm)]
+    if mine.name.nunique() != len(names): raise SystemExit(f'not found: {names} {tm}')
+    t = int(mine.team_id.iloc[0])
+    yrs = sorted({int(y) for y in mine.season})
+    ser = []
+    for y in [2020, 2022, 2023, 2024, 2025, 2026]:
+        h = home2.at[t, y] if t in home2.index and y in home2.columns and not pd.isna(home2.at[t, y]) else None
+        rd = road2.at[t, y] if t in road2.index and y in road2.columns and not pd.isna(road2.at[t, y]) and road2n.at[t, y] >= 5 else None
+        ser.append(dict(y=y, home=None if h is None else round(float(h)), road=None if rd is None else round(float(rd))))
+    bios.append(dict(names=names, team=tm, years=yrs, s=ser))
+D['bios'] = bios
 json.dump(D, open(out, 'w'), separators=(',', ':'))
+print('arc', arc, 'n lines', len(lines))
+for b_ in bios: print(b_['names'], b_['years'], [(x['y'], x['home'], x['road']) for x in b_['s']])
 print({k: v for k, v in D.items() if k not in ('stars', 'scissors')})
 for r in sc: print(r)

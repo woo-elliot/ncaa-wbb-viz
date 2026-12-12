@@ -96,16 +96,41 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #sc .wl{fill:var(--ink);font:600 14px Barlow,sans-serif}
 #sc .hit{fill:transparent;cursor:default}
 
-/* road arrows */
-.road{display:grid;gap:8px;margin-top:20px;max-width:900px}
-.rr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 9.5em;gap:14px;align-items:center;font-size:14px}
-.rr .nm{font-weight:600;line-height:1.15}.rr .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.rr svg{display:block;width:100%;height:22px;overflow:visible}
-.rr .v{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
-.rr .v b{color:var(--ink)}
-.rr.axis{color:var(--mute);font-size:12px}
-@media(max-width:600px){.rr{grid-template-columns:minmax(0,1fr) 8.5em}.rr svg{grid-column:1/-1;grid-row:2}.rr.axis .nm{display:none}}
-
+/* arc */
+.arc-wrap{position:relative;max-width:980px;margin-top:20px}
+#arc{display:block;width:100%;height:auto;overflow:visible}
+#arc .grid line{stroke:var(--rule)}
+#arc .ax text{fill:var(--mute);font:500 13px Barlow,sans-serif}
+#arc .ax text.k0{fill:var(--ink);font-weight:600}
+#arc .zone{fill:#1a1a1a}
+#arc .zl{fill:var(--mute);font:600 12px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#arc .one{fill:none;stroke:#5d5d5d;stroke-width:1.2;opacity:.6}
+#arc .one.cc{stroke:var(--gold);opacity:1;stroke-width:1.8}
+#arc .one.hl{stroke:var(--ink);opacity:1;stroke-width:2}
+#arc .hitl{fill:none;stroke:transparent;stroke-width:12;cursor:default}
+#arc .med{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#arc .mp{stroke:var(--bg);stroke-width:2.5}
+#arc .ml{font:700 20px "Barlow Condensed",sans-serif}
+#arc .ml small{font-size:13px}
+#arc .mls{fill:var(--mute);font:500 13px Barlow,sans-serif}
+/* biographies */
+.bios{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 34px;margin-top:20px}
+.bio{position:relative}
+.bio h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:2px solid var(--ink);padding-top:8px}
+.bio h3 span{font:600 14px Barlow,sans-serif;color:var(--mute)}
+.bio svg{display:block;width:100%;height:auto;overflow:visible;margin-top:6px}
+.bio p{font-size:14px;color:var(--mute);margin:6px 0 0;line-height:1.45}
+.bio .yrs{fill:#232323}
+.bio .yl{fill:var(--mute);font:600 10px Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.bio .ax text{fill:var(--mute);font:500 11px Barlow,sans-serif}
+.bio .ax line{stroke:var(--rule)}
+.bio .hl{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.bio .rl{fill:none;stroke:var(--fan);stroke-width:2.2;stroke-linejoin:round}
+.bio .hp{fill:var(--ink)}.bio .rp{fill:var(--fan)}
+.bio .rule{stroke:var(--mute);stroke-dasharray:2 3}
+.bkey{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--mute);margin-top:14px}
+.bkey i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:8px}
+.bkey i.yr{height:12px;width:16px;background:#232323;border-radius:2px}
 .moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 32px;margin-top:18px}
 .moves h3{border-top:2px solid var(--fan);padding-top:10px}
 .limits{columns:2 320px;column-gap:44px;margin-top:12px}
@@ -166,6 +191,15 @@ th{color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--bg)}
  </div>
 </section>
 
+<section class="band" aria-labelledby="arc-h">
+ <div class="wrap">
+  <h2 id="arc-h">The crowd climbs while she's there and drops the year she leaves</h2>
+  <p class="lead" id="arc-lead"></p>
+  <div class="arc-wrap"><svg id="arc" role="img" aria-labelledby="arc-desc"><desc id="arc-desc"></desc></svg><div class="tip" id="tip3"></div></div>
+  <p class="note" id="arc-note"></p>
+ </div>
+</section>
+
 <section class="band" aria-labelledby="sc-h">
  <div class="wrap">
   <h2 id="sc-h">The bigger the star, the wider the gap</h2>
@@ -176,12 +210,13 @@ th{color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--bg)}
  </div>
 </section>
 
-<section class="band" aria-labelledby="rd-h">
+<section class="band" aria-labelledby="bio-h">
  <div class="wrap">
-  <h2 id="rd-h">Her road crowd leaves with her</h2>
-  <p class="lead" id="rd-lead"></p>
-  <div class="road" id="road"></div>
-  <p class="note">Road draw is the average number of extra fans at a team's road games: the crowd minus the host's usual crowd at its other home games that season. Shown for the departing stars whose teams drew at least 800 extra fans on the road.</p>
+  <h2 id="bio-h">Nine stars, season by season</h2>
+  <p class="lead" id="bio-lead"></p>
+  <div class="bkey" aria-hidden="true"><span><i style="background:var(--ink)"></i>Home crowd (median)</span><span><i style="background:var(--fan)"></i>Extra fans the team drew on the road</span><span><i class="yr"></i>Her seasons there</span></div>
+  <div class="bios" id="bios"></div>
+  <p class="note">Raw crowds, not adjusted for the sport's growth. 2020–21 is left out because of COVID-19 limits on fans. Road draw is the average crowd at the team's road games minus each host's usual crowd at its other home games that season.</p>
  </div>
 </section>
 
@@ -366,40 +401,118 @@ d3.json('stars.json').then(D => {
     return `${blab(b)}: came back ${sgn(s.med)}, left ${sgn(l.med)}.`; }).join(' ');
   $('sc-model').textContent = `A regression over all ${fmt(D.n_all)} team-seasons, with season effects, says the same thing. For every extra point a top scorer averaged, the gap between her leaving and her coming back grew by about ${Math.abs(D.per_point * 100).toFixed(1)} percentage points of crowd (95% range ${Math.abs(D.per_point_ci[1] * 100).toFixed(1)} to ${Math.abs(D.per_point_ci[0] * 100).toFixed(1)}, resampling teams).`;
 
-  // ---- road arrows
-  const rd = left.filter(d => d.r0 != null && d.r1 != null && d.r0 >= 800).sort((a, b) => b.r0 - a.r0);
-  $('rd-lead').textContent = `Fans of other teams buy tickets to see a visiting star too. Among the 21-point scorers who left, the typical team's road draw fell by about ${fmt(Math.abs(D.road.left))} fans a game the next season. When the star came back, it rose by about ${fmt(D.road.stayed)}.`;
-  const xr = d3.scaleLinear().domain([Math.min(0, d3.min(rd, d => d.r1)), d3.max(rd, d => d.r0)]).nice();
-  const road = $('road');
-  const axisRow = document.createElement('div'); axisRow.className = 'rr axis'; axisRow.setAttribute('aria-hidden', 'true');
-  axisRow.innerHTML = '<div class="nm"></div><svg></svg><div class="v">Her season → next</div>';
-  road.append(axisRow);
-  const rows = [];
-  for (const d of rd) {
-    const row = document.createElement('div'); row.className = 'rr';
-    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = d.name;
-    const sm = document.createElement('small'); sm.textContent = `${d.team} · ${season(d.season)}`; nm.append(sm);
-    const v = document.createElement('div'); v.className = 'v';
-    const b0 = document.createElement('b'); b0.textContent = sgnN(d.r0); v.append(b0, ` → ${sgnN(d.r1)}`);
-    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${d.name}: road draw ${sgnN(d.r0)} fans a game, then ${sgnN(d.r1)} the next season.`);
-    row.append(nm, s, v); road.append(row); rows.push({ s, d });
-  }
-  function drawRoad() {
-    const w = rows.length ? rows[0].s.getBoundingClientRect().width : 0; if (!w) return;
-    xr.range([6, w - 8]);
-    const as = d3.select(axisRow.querySelector('svg')).attr('height', 22); as.selectAll('*').remove();
-    for (const t of xr.ticks(w < 420 ? 3 : 5)) as.append('text').attr('x', xr(t)).attr('y', 15).attr('text-anchor', 'middle').attr('fill', 'var(--mute)').attr('font-size', 12).text(t === 0 ? '0' : '+' + fmt(t));
-    for (const { s, d } of rows) {
-      const sv = d3.select(s); sv.selectAll('*').remove();
-      sv.append('line').attr('x1', xr(0)).attr('x2', xr(0)).attr('y1', 0).attr('y2', 22).attr('stroke', 'var(--rule)');
-      const a = xr(d.r0), b = xr(d.r1), up = b > a;
-      sv.append('line').attr('x1', a).attr('x2', b + (up ? -7 : 7)).attr('y1', 11).attr('y2', 11).attr('stroke', up ? 'var(--mute)' : 'var(--fan)').attr('stroke-width', 2.5);
-      sv.append('path').attr('d', up ? `M${b},11 l-9,-6 v12 z` : `M${b},11 l9,-6 v12 z`).attr('fill', up ? 'var(--mute)' : 'var(--fan)');
-      sv.append('circle').attr('cx', a).attr('cy', 11).attr('r', 5).attr('fill', d.name === 'Caitlin Clark' ? 'var(--gold)' : 'var(--ink)');
+  // ---- arc: every departing star lined up on her last season
+  const A = D.arc, med = A.med, KS = med.map(d => d.k);
+  const mk = k => med.find(d => d.k === k);
+  const pctTxt = v => Math.abs(Math.round((v - 1) * 100)) + '%';
+  $('arc-lead').textContent = `Each thin line is one team's home crowd around its star's last season, for the ${A.lines.length} stars who left between 2022–23 and 2024–25. They're lined up so every last season sits in the same place, and the sport's overall growth is taken out. Two seasons before her last, the typical crowd was about ${pctTxt(mk(-2).med)} smaller. The year after she left, it was ${pctTxt(mk(1).med)} smaller again.`;
+  $('arc-note').textContent = `The bold line is the median team, and its shaded band is the middle 80% of bootstrap resamples. Only ${mk(-2).n} of the ${A.lines.length} stars have a season two before their last, because reliable attendance starts in 2021–22. A few lines run off the chart: the scale stops at half and one and a half times the crowd.`;
+  $('arc-desc').textContent = `Median home crowd relative to the star's last season: ${med.map(d => `${d.k === 0 ? 'last season 100%' : (d.k < 0 ? -d.k + ' before ' : 'year after ') + Math.round(d.med * 100) + '%'}`).join(', ')}.`;
+  const tip3 = $('tip3');
+  function drawArc() {
+    const W = Math.max(340, Math.min(980, $('arc').parentElement.clientWidth)), nar = W < 600;
+    const H = nar ? 360 : 420, m = { t: 30, r: nar ? 18 : 40, b: 52, l: nar ? 44 : 56 };
+    const svg = d3.select('#arc').attr('viewBox', `0 0 ${W} ${H}`); svg.selectAll(':not(desc)').remove();
+    const x = d3.scalePoint().domain(KS).range([m.l, W - m.r]).padding(.25);
+    const y = d3.scaleLog().domain([.5, 1.5]).range([H - m.b, m.t]).clamp(true);
+    svg.append('clipPath').attr('id', 'arcclip').append('rect').attr('x', 0).attr('y', m.t - 4).attr('width', W).attr('height', H - m.t - m.b + 8);
+    const half = x.step() / 2;
+    svg.append('rect').attr('class', 'zone').attr('x', x(-2) - half).attr('width', x(0) - x(-2) + 2 * half).attr('y', m.t - 22).attr('height', H - m.b - m.t + 22);
+    svg.append('text').attr('class', 'zl').attr('x', x(-1)).attr('y', m.t - 8).attr('text-anchor', 'middle').text('Building up');
+    svg.append('text').attr('class', 'zl').attr('x', x(1)).attr('y', m.t - 8).attr('text-anchor', 'middle').text(nar ? 'After' : 'After she leaves');
+    const g = svg.append('g').attr('class', 'grid'), ax = svg.append('g').attr('class', 'ax');
+    for (const t of [.5, .75, 1, 1.25, 1.5]) {
+      g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', t === 1 ? '#555' : null);
+      ax.append('text').attr('x', m.l - 8).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t === 1 ? 'Same' : (t > 1 ? '+' : '−') + Math.abs(Math.round((t - 1) * 100)) + '%');
     }
+    const lab = { '-2': nar ? '2 before' : 'Two seasons before', '-1': nar ? '1 before' : 'One season before', '0': nar ? 'Last season' : 'Her last season', '1': nar ? 'Year after' : 'The year after' };
+    for (const k of KS) ax.append('text').attr('class', k === 0 ? 'k0' : null).attr('x', x(k)).attr('y', H - m.b + 22).attr('text-anchor', 'middle').text(lab[k]);
+    ax.append('text').attr('x', x(1)).attr('y', H - m.b + 40).attr('text-anchor', 'middle').text(`${mk(1).n} teams`);
+    ax.append('text').attr('x', x(-2)).attr('y', H - m.b + 40).attr('text-anchor', 'middle').text(`${mk(-2).n} teams`);
+    const lg = svg.append('g').attr('clip-path', 'url(#arcclip)');
+    const line = d3.line().x(d => x(d[0])).y(d => y(d[1]));
+    const pts = l => KS.filter(k => l.pts[k] != null).map(k => [k, l.pts[k]]);
+    const ls = A.lines.slice().sort((a, b) => (a.name === 'Caitlin Clark') - (b.name === 'Caitlin Clark'));
+    const paths = ls.map(l => lg.append('path').attr('class', 'one' + (l.name === 'Caitlin Clark' ? ' cc' : '')).attr('d', line(pts(l))));
+    // median band + line
+    svg.append('path').attr('fill', 'var(--ink)').attr('opacity', .12).attr('d', d3.area().x(d => x(d.k)).y0(d => y(d.lo80)).y1(d => y(d.hi80))(med));
+    const up = med.filter(d => d.k <= 0), dn = med.filter(d => d.k >= 0);
+    const p1 = svg.append('path').attr('class', 'med').attr('stroke', 'var(--ink)').attr('d', d3.line().x(d => x(d.k)).y(d => y(d.med))(up));
+    const p2 = svg.append('path').attr('class', 'med').attr('stroke', 'var(--fan)').attr('d', d3.line().x(d => x(d.k)).y(d => y(d.med))(dn));
+    svg.selectAll(null).data(med).join('circle').attr('class', 'mp').attr('r', 6).attr('cx', d => x(d.k)).attr('cy', d => y(d.med)).attr('fill', d => d.k === 1 ? 'var(--fan)' : 'var(--ink)');
+    svg.append('text').attr('class', 'ml').attr('fill', 'var(--ink)').attr('x', x(-2)).attr('y', y(mk(-2).med) + 30).attr('text-anchor', 'middle').text('−' + pctTxt(mk(-2).med));
+    svg.append('text').attr('class', 'ml').attr('fill', 'var(--fan)').attr('x', x(1)).attr('y', y(mk(1).med) + 30).attr('text-anchor', 'middle').text('−' + pctTxt(mk(1).med));
+    // hover a star's line
+    ls.forEach((l, i) => {
+      const show = ev => { paths.forEach(p => p.classed('hl', false)); paths[i].classed('hl', true).raise();
+        tipFor(tip3, ev, (add, row) => { add('strong', l.name); add('div', `${l.team} · last season ${season(l.last)}`, 'm');
+          for (const k of KS) if (l.pts[k] != null && k !== 0) row(lab[k], (l.pts[k] >= 1 ? '+' : '−') + pctTxt(l.pts[k])); }); };
+      lg.append('path').attr('class', 'hitl').attr('d', line(pts(l))).on('mousemove', show).on('mouseleave', () => { paths[i].classed('hl', false); tip3.style.opacity = 0; });
+    });
+    return [p1, p2];
   }
-  drawRoad(); new ResizeObserver(drawRoad).observe(road);
+  let arcPaths = drawArc(), arcW = 0, arcPlayed = false;
+  const animArc = () => { if (reduce) return; arcPaths.forEach((p, i) => { const n = p.node(), Lh = n.getTotalLength();
+    p.attr('stroke-dasharray', `${Lh} ${Lh}`).attr('stroke-dashoffset', Lh).transition().delay(200 + i * 900).duration(i ? 700 : 900).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0); }); };
+  new ResizeObserver(() => { const w = $('arc').parentElement.clientWidth; if (Math.abs(w - arcW) > 4) { arcW = w; arcPaths = drawArc(); } }).observe($('arc').parentElement);
+  const io2 = new IntersectionObserver(es => { if (!arcPlayed && es.some(e => e.isIntersecting)) { arcPlayed = true; animArc(); io2.disconnect(); } }, { threshold: .4 });
+  io2.observe($('arc'));
+
+  // ---- biographies
+  const CAP = {
+    'Iowa': 'Home sold out and stayed sold out. The road draw went from 8,332 extra fans a game in her last season to 1,920 the next.',
+    'USC': 'Home crowds went from about 800 to 5,662 in her two seasons. She missed 2025–26 injured, and home fell to 4,192.',
+    'Virginia Tech': 'Her road draw peaked at 2,129 extra fans a game in her last season and fell to 70 the year after.',
+    'Utah': 'The home crowd nearly doubled in her last season, then fell back to 2,760 within two years.',
+    'Villanova': 'Two stars in a row. When Siegrist left, Olsen took over and the crowd held at about 2,200. When Olsen transferred to Iowa with no star to replace her, it fell to about 1,500.',
+    'LSU': 'The road draw hit 4,882 in her last season and fell to 2,050. The home crowd held above 10,000.',
+    'Indiana': 'The exception. The home crowd kept growing the year after she left, then fell to 7,716 a year later.',
+    'UConn': 'Even UConn dipped after she left, from 11,827 at home to 10,244. It still had the biggest road draw in the sport.',
+    'Iowa State': 'Still playing. The home crowd was already near 10,000 before she arrived. Her road draw grew from about 770 to 1,362.'
+  };
+  $('bio-lead').textContent = `Stars travel. Among the 21-point scorers who left, the typical team's road draw fell by about ${fmt(Math.abs(D.road.left))} fans a game the next season, and where she came back it rose by about ${fmt(D.road.stayed)}. These nine show what that looks like, along with the home crowd, from 2019–20 to 2025–26.`;
+  const bios = $('bios'), yrsAll = [2020, 2022, 2023, 2024, 2025, 2026];
+  const bioDraw = [];
+  for (const b of D.bios) {
+    const card = document.createElement('div'); card.className = 'bio';
+    const h = document.createElement('h3'); h.textContent = b.names.map(n => n.split(' ').slice(-1)[0]).join(' → ');
+    if (b.names.length === 1) h.textContent = b.names[0];
+    else h.textContent = b.names.join(', then ');
+    const sp = document.createElement('span'); sp.textContent = b.team; h.append(sp);
+    const svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const last = Math.max(...b.years), s = b.s.find(d => d.y === last), n = b.s.find(d => d.y === last + 1);
+    svgEl.setAttribute('role', 'img');
+    svgEl.setAttribute('aria-label', `${b.names.join(' and ')}, ${b.team}. ` + b.s.map(d => `${season(d.y)}: home ${d.home == null ? 'no data' : fmt(d.home)}, road ${d.road == null ? 'no data' : sgnN(d.road)}`).join('. ') + '.');
+    const cap = document.createElement('p'); cap.textContent = CAP[b.team] || '';
+    const tipb = document.createElement('div'); tipb.className = 'tip';
+    card.append(h, svgEl, cap, tipb); bios.append(card);
+    const W = 320, H = 170, m = { t: 14, r: 12, b: 22, l: 38 };
+    const sv = d3.select(svgEl).attr('viewBox', `0 0 ${W} ${H}`);
+    const x = d3.scaleLinear().domain([2019.6, 2026.4]).range([m.l, W - m.r]);
+    const vals = b.s.flatMap(d => [d.home, d.road]).filter(v => v != null);
+    const top = d3.scaleLinear().domain([0, d3.max(vals)]).nice(3).domain()[1], bot = Math.min(0, d3.min(vals) * 1.3);
+    const y = d3.scaleLinear().domain([bot, top]).range([H - m.b, m.t]);
+    const y0 = Math.max(2019.6, Math.min(...b.years) - .5), y1 = Math.min(2026.4, last + .5);
+    sv.append('rect').attr('class', 'yrs').attr('x', x(y0)).attr('width', x(y1) - x(y0)).attr('y', m.t - 6).attr('height', H - m.b - m.t + 6);
+    const ax = sv.append('g').attr('class', 'ax');
+    for (const t of d3.scaleLinear().domain([0, top]).ticks(3)) { ax.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('opacity', t === 0 ? 1 : .6);
+      ax.append('text').attr('x', m.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t === 0 ? '0' : (Math.abs(t) >= 1000 ? (t / 1000) + 'K' : t)); }
+    for (const yr of [2020, 2022, 2024, 2026]) ax.append('text').attr('x', x(yr)).attr('y', H - 5).attr('text-anchor', 'middle').text('’' + String(yr).slice(2));
+    const ln = key => d3.line().defined(d => d[key] != null && d.y !== 2021).x(d => x(d.y)).y(d => y(d[key]));
+    const ser = [2020, 2021, 2022, 2023, 2024, 2025, 2026].map(yr => b.s.find(d => d.y === yr) || { y: yr, home: null, road: null });
+    const hp = sv.append('path').attr('class', 'hl').attr('d', ln('home')(ser));
+    const rp = sv.append('path').attr('class', 'rl').attr('d', ln('road')(ser));
+    sv.selectAll(null).data(b.s.filter(d => d.home != null)).join('circle').attr('class', 'hp').attr('r', 2.6).attr('cx', d => x(d.y)).attr('cy', d => y(d.home));
+    sv.selectAll(null).data(b.s.filter(d => d.road != null)).join('circle').attr('class', 'rp').attr('r', 2.6).attr('cx', d => x(d.y)).attr('cy', d => y(d.road));
+    const rule = sv.append('line').attr('class', 'rule').attr('y1', m.t - 6).attr('y2', H - m.b).attr('opacity', 0);
+    sv.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', ev => { const [mx] = d3.pointer(ev); const yr = yrsAll.reduce((a, c) => Math.abs(x(c) - mx) < Math.abs(x(a) - mx) ? c : a);
+        const d = b.s.find(q => q.y === yr); rule.attr('x1', x(yr)).attr('x2', x(yr)).attr('opacity', 1);
+        tipFor(tipb, ev, (add, row) => { add('strong', season(yr)); if (b.years.includes(yr)) add('div', 'Her season there', 'm');
+          row('Home crowd', d.home == null ? 'no data' : fmt(d.home)); row('Road draw', d.road == null ? 'no data' : sgnN(d.road)); }); })
+      .on('mouseleave', () => { rule.attr('opacity', 0); tipb.style.opacity = 0; });
+    bioDraw.push([hp, rp]);
+  }
 
   // ---- table
   const tb = document.querySelector('#tbl tbody');
