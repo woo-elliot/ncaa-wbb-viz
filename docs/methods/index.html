@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods: Full Court, Empty Seats</title>
+<meta name="description" content="Data sources, cleaning decisions, measures, robustness checks and limitations behind The Last March and 27 Million Empty Seats.">
+<meta property="og:title" content="Methods: Full court, empty seats">
+<meta property="og:description" content="Data sources, cleaning decisions, robustness checks and limitations behind two NCAA women's basketball attendance stories.">
+<meta property="og:image" content="https://woo-elliot.github.io/ncaa-wbb-viz/last-march/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--ink:#f2f2f2;--mute:#a8a8a8;--rule:#333;--gold:#ffcd00;--fan:#ff7a2e;--panel:#1b1b1b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);margin-top:44px;border-top:2px solid var(--ink);padding-top:12px}
+p,li{max-width:70ch}
+.by{color:var(--mute)}
+ul{padding-left:1.2em}li{margin:.4em 0}
+b{font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:14px}
+.checks div{background:var(--panel);padding:14px 16px;border-top:4px solid var(--c)}
+.checks strong{display:block;font:700 30px/1.05 "Barlow Condensed",sans-serif}
+.checks span{color:var(--mute);font-size:15px}
+pre{background:var(--panel);padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+a{color:inherit}
+.cp{font:600 14px Barlow,sans-serif;min-height:36px;padding:0 12px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;float:right}
+nav.top{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+nav.top div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:52px}
+nav.top a{color:var(--mute);text-decoration:none;font:600 15px Barlow,sans-serif;padding:12px 0;border-bottom:2px solid transparent}
+nav.top a.home{color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;margin-right:auto}
+nav.top a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.top a:hover,nav.top a:focus-visible{color:var(--ink)}
+@media(min-width:900px){nav.top{position:sticky;top:0}}
+nav.top .share{font:600 14px Barlow,sans-serif;min-height:36px;padding:0 12px;border-radius:6px;border:1.5px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
+nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){nav.top a.home{flex-basis:100%;padding-bottom:2px}nav.top .share{display:none}nav.top div{gap:0 18px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Stories"><div><a class="home" href="../">Full court, empty seats</a><a href="../last-march/">The Last March</a><a href="../empty-seats/">27 Million Empty Seats</a><a href="../methods/" aria-current="page">Methods</a><button class="share" type="button">Copy link</button></div></nav>
+<main>
+ <h1>Methods</h1>
+ <p class="by">How The Last March and 27 Million Empty Seats were made · By Elliot Woo</p>
+ <p>Both stories use only the challenge's NCAA Women's Basketball Data Files 2026 (ESPN game records collected by SportsDataverse), plus public map data. Every number on the site comes from the scripts in the <a href="https://github.com/woo-elliot/ncaa-wbb-viz">GitHub repository</a> and can be reproduced from the challenge files.</p>
+
+ <h2>Data used</h2>
+ <ul>
+  <li><b>games</b> (114,705 games, 2005–06 to 2025–26): date, home and away team, neutral site, attendance, venue and capacity, conference.</li>
+  <li><b>teams</b>: conference names. The file reflects 2026–27 conferences, so 2025–26 games use each game's own conference id instead.</li>
+  <li><b>Map data</b>: U.S. Census 2023 Gazetteer (city coordinates) and us-atlas state outlines.</li>
+ </ul>
+
+ <h2>Cleaning decisions</h2>
+ <ul>
+  <li><b>Regular-season home games only.</b> Neutral-site and postseason games are excluded, since their crowds aren't the home team's.</li>
+  <li><b>Attendance must be reported and below 60,000.</b> One 2019 game lists 111,368 fans at a 14,797-seat arena, a clear data error.</li>
+  <li><b>Capacity:</b> ESPN stopped listing capacity after 2022–23, so each venue uses its largest listed capacity. A game's fill is capped at 100%.</li>
+  <li><b>A host's "usual crowd"</b> is its median home attendance that season, excluding the Iowa game. The median resists a few huge games.</li>
+  <li><b>Arena chart:</b> each team's main arena (most home games), with at least five home games: 345 arenas, 4,993 games.</li>
+ </ul>
+
+ <h2>Robustness checks</h2>
+ <div class="checks">
+  <div style="--c:var(--gold)"><strong>−46% vs −4%</strong><span>Iowa-game crowds at nine arenas fell 46% from 2023–24 to 2025–26, while those hosts' own usual crowds fell 4%. The drop is specific to Iowa.</span></div>
+  <div style="--c:var(--fan)"><strong>+10.3%</strong><span>Saturday vs weeknight crowds, comparing each team with itself and adjusting for conference games and month. 95% range 8.0% to 12.6% (cluster bootstrap by team, 200 resamples, 20,222 games).</span></div>
+  <div style="--c:var(--fan)"><strong>Sunday's lead flips</strong><span>Sunday's raw median crowd is twice Saturday's, but within teams Saturday leads. Simpson's paradox, reported rather than hidden.</span></div>
+ </div>
+
+ <h2>Limitations</h2>
+ <ul>
+  <li><b>Attendance is self-reported</b> by schools, and some report tickets distributed rather than people in seats.</li>
+  <li><b>Nine arenas is a small sample</b> for The Last March, which is why every arena is shown individually alongside the totals.</li>
+  <li><b>The Saturday estimate is an association, not an experiment.</b> Schools choose their schedules, and opponent strength and TV slots are not in the model.</li>
+  <li><b>Clark's effect isn't isolated from Iowa's success</b>: Iowa reached two national finals in her last two seasons. The story is about the Clark era, not her alone.</li>
+ </ul>
+
+ <h2>Reproduce</h2>
+ <button class="cp" type="button" id="cp">Copy</button>
+ <pre><code id="code">python3 -m venv .venv &amp;&amp; .venv/bin/pip install duckdb pandas
+.venv/bin/python -I scripts/prep_march.py raw geo/2023_Gaz_place_national.txt docs/last-march/march.json
+.venv/bin/python -I scripts/prep_seats.py raw docs/empty-seats/seats.json
+.venv/bin/python -I scripts/prep_decide.py raw docs/empty-seats/seats.json
+.venv/bin/python -I scripts/saturday_model.py raw docs/empty-seats/seats.json</code></pre>
+ <p><code>raw/</code> holds the challenge's Parquet files. Tools: Python and DuckDB for analysis, D3.js for the visualizations, and GitHub Pages for hosting.</p>
+</main>
+<script>
+{
+const b = document.getElementById('cp');
+b.addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('code').textContent)
+    .then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); })
+    .catch(() => { b.textContent = 'Select and copy'; });
+});
+}
+</script>
+<script>{const b=document.querySelector('nav.top .share');if(b)b.addEventListener('click',()=>{navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied';setTimeout(()=>{b.textContent='Copy link'},1600)}).catch(()=>{b.textContent='Copy from the address bar'})})}</script>
+</body>
+</html>

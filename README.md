@@ -3,6 +3,7 @@
 Two data stories on NCAA women's basketball attendance, made for Purdue's Boiler Up, Hammer Data Challenge (Love Data Week 2026).
 
 - **The Last March** (`docs/last-march/`): a Minard-style flow map of Iowa's 2023–24 road crowds, Caitlin Clark's final season, against the same nine arenas in 2025–26.
+- **Methods** (`docs/methods/`): data, cleaning decisions, robustness checks and limitations.
 - **27 Million Empty Seats** (`docs/empty-seats/`): how full every Division I arena was in 2025–26, by conference, plus a Simpson's-paradox check on game-day scheduling.
 
 Live site: https://woo-elliot.github.io/ncaa-wbb-viz/
@@ -15,6 +16,8 @@ NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse),
 python3 -m venv .venv && .venv/bin/pip install duckdb pandas
 .venv/bin/python -I scripts/prep_march.py raw geo/2023_Gaz_place_national.txt docs/last-march/march.json
 .venv/bin/python -I scripts/prep_seats.py raw docs/empty-seats/seats.json
+.venv/bin/python -I scripts/prep_decide.py raw docs/empty-seats/seats.json
+.venv/bin/python -I scripts/saturday_model.py raw docs/empty-seats/seats.json
 ```
 `raw/` holds the challenge's Parquet files (not committed). The pages are static HTML + D3.js.
 

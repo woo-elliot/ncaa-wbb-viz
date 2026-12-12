@@ -61,10 +61,13 @@ nav.top a.home{color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;marg
 nav.top a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
 nav.top a:hover,nav.top a:focus-visible{color:var(--ink)}
 @media(min-width:900px){nav.top{position:sticky;top:0}}
+nav.top .share{font:600 14px Barlow,sans-serif;min-height:36px;padding:0 12px;border-radius:6px;border:1.5px solid var(--mute);background:transparent;color:var(--ink);cursor:pointer}
+nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){nav.top a.home{flex-basis:100%;padding-bottom:2px}nav.top .share{display:none}nav.top div{gap:0 18px}}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Stories"><div><a class="home" href="./">Full court, empty seats</a><a href="last-march/">The Last March</a><a href="empty-seats/">27 Million Empty Seats</a></div></nav>
+<nav class="top" aria-label="Stories"><div><a class="home" href="./">Full court, empty seats</a><a href="last-march/">The Last March</a><a href="empty-seats/">27 Million Empty Seats</a><a href="methods/">Methods</a><button class="share" type="button">Copy link</button></div></nav>
 <main>
  <h1>Full court, empty seats</h1>
  <p class="by">Two data stories on women's college basketball crowds · By Elliot Woo · Boiler Up, Hammer Data Challenge 2026</p>
@@ -147,5 +150,6 @@ $('g2b').addEventListener('click', () => {
 });
 }
 </script>
+<script>{const b=document.querySelector('nav.top .share');if(b)b.addEventListener('click',()=>{navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{b.textContent='Link copied';setTimeout(()=>{b.textContent='Copy link'},1600)}).catch(()=>{b.textContent='Copy from the address bar'})})}</script>
 </body>
 </html>
