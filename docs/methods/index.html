@@ -63,6 +63,8 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <li><b>Attendance must be reported and below 60,000.</b> One 2019 game lists 111,368 fans at a 14,797-seat arena, a clear data error.</li>
   <li><b>Capacity:</b> ESPN stopped listing capacity after 2022–23, so each venue uses its largest listed capacity. A game's fill is capped at 100%.</li>
   <li><b>A host's "usual crowd"</b> is its median home attendance that season, excluding the Iowa game. I used the median so one huge game doesn't skew it.</li>
+  <li><b>Road draws:</b> a visitor's extra fans are the game's attendance minus the host's median home crowd that season, not counting that game. Visitors need six or more road games.</li>
+  <li><b>Sport-wide growth:</b> each team's median home crowd compared with its own 2018–19 median, then the median across teams. Comparing teams with themselves avoids changes in how many games ESPN recorded.</li>
   <li><b>Arena chart:</b> each team's main arena (most home games), with at least five home games: 345 arenas, 4,993 games.</li>
  </ul>
 
@@ -87,7 +89,8 @@ nav.top .share:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .venv/bin/python -I scripts/prep_march.py raw geo/2023_Gaz_place_national.txt docs/last-march/march.json
 .venv/bin/python -I scripts/prep_seats.py raw docs/empty-seats/seats.json
 .venv/bin/python -I scripts/prep_decide.py raw docs/empty-seats/seats.json
-.venv/bin/python -I scripts/saturday_model.py raw docs/empty-seats/seats.json</code></pre>
+.venv/bin/python -I scripts/saturday_model.py raw docs/empty-seats/seats.json
+.venv/bin/python -I scripts/prep_draws.py raw docs/empty-seats/seats.json</code></pre>
  <p><code>raw/</code> holds the challenge's Parquet files. Tools: Python and DuckDB for analysis, D3.js for the visualizations, and GitHub Pages for hosting.</p>
 </main>
 <script>
