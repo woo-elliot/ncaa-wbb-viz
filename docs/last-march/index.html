@@ -249,7 +249,7 @@ function drawMap(D, us, animate) {
   svg.append('g').selectAll('path').data(topojson.feature(us, us.objects.states).features)
     .join('path').attr('class', 'state').attr('d', path);
 
-  const k = Math.min(W, 960) * (narrow ? 0.06 : 0.05) / 18660;  // px of ribbon per fan
+  const k = Math.min(W, 960) * (narrow ? 0.042 : 0.032) / 18660;  // px of ribbon per fan
   const h = proj([D.home.lon, D.home.lat]);
   const rHome = k * D.homeAvg.find(d => d.season === 2024).avg / 2;
   const order = D.stops.slice().sort((a, b) => b.a24 - a.a24);
