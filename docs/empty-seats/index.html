@@ -81,6 +81,18 @@ th button{font:600 14px Barlow,sans-serif;color:var(--mute);background:none;bord
 th[aria-sort=ascending] button::after{content:" ↑"}th[aria-sort=descending] button::after{content:" ↓"}th[aria-sort] button{color:var(--ink)}
 td small{color:var(--mute)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.dec{background:light-dark(#f4f4f2,#1b1b1b)}
+.dechead{display:grid;gap:4px;max-width:720px}
+.dechead label{font-weight:600;margin-top:8px}
+select{font:600 17px Barlow,sans-serif;min-height:44px;padding:0 12px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);max-width:340px}
+select:focus-visible{outline:3px solid var(--fan);outline-offset:2px}
+.decgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 28px;margin-top:22px}
+.dc{border-top:2px solid var(--ink);padding-top:10px}
+.dc.act{border-top:4px solid var(--fan)}
+.dc small{display:block;font-weight:600;color:var(--fan);font-size:14px}
+.dc b{display:block;font:700 clamp(30px,4vw,44px)/1.05 "Barlow Condensed",sans-serif}
+.dc span{color:var(--mute);font-size:15px}
+.note a{color:inherit;font-weight:600}
 .foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
 .foot p{max-width:90ch}
 @media(prefers-reduced-motion:reduce){.tip{transition:none}}
@@ -105,6 +117,24 @@ td small{color:var(--mute)}
   </div>
  </div>
 </header>
+
+<section class="band dec" id="decide">
+ <div class="wrap">
+  <div class="dechead">
+   <h2>What is your arena leaving on the table?</h2>
+   <p>Pick a school to see how full its arena was in 2025–26 and what two decisions would be worth.</p>
+   <label for="pick">School</label>
+   <select id="pick"></select>
+  </div>
+  <div class="decgrid" aria-live="polite">
+   <div class="dc"><b id="d-fill">—</b><span id="d-fill-l">of seats filled</span></div>
+   <div class="dc"><b id="d-empty">—</b><span id="d-empty-l">empty seats over the season</span></div>
+   <div class="dc act"><small>Decision 1 · Schedule for Saturday</small><b id="d-sat">—</b><span id="d-sat-l">fans per weeknight game moved to Saturday</span></div>
+   <div class="dc act"><small>Decision 2 · Close the gap to the conference</small><b id="d-conf">—</b><span id="d-conf-l">fans per game to reach the conference's average fill</span></div>
+  </div>
+  <p class="note">Saturday estimate: within the same team, Saturday home games drew 1.069× the team's usual crowd and Monday–Thursday games 0.963× (2022–23 to 2025–26, across 15,778 Saturday and weeknight games). It is an average association, not a guarantee; opponents and TV slots also matter. <a href="#playbook">All three moves in the playbook ↓</a></p>
+ </div>
+</section>
 
 <section class="band" id="leaders">
  <div class="wrap two">
@@ -256,8 +286,33 @@ function drawTable(D) {
   render();
 }
 
+function drawDecide(D) {
+  const sel = document.getElementById('pick'), E = D.effect, lift = E.sat - E.wk;
+  const confFill = Object.fromEntries(D.conf.map(c => [c.conf, c.fill]));
+  const rank = new Map(D.venues.slice().sort((a, b) => b.fill - a.fill).map((v, i) => [v.id, i + 1]));
+  const vs = D.venues.slice().sort((a, b) => a.team.localeCompare(b.team));
+  sel.innerHTML = vs.map(v => `<option value="${v.id}">${esc(v.team)}</option>`).join('');
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  const show = () => {
+    const v = D.venues.find(x => String(x.id) === sel.value);
+    set('d-fill', pctf(v.fill));
+    set('d-fill-l', `of ${fmt(v.cap)} seats filled on average (${fmt(v.avg)} fans); ${rank.get(v.id)} of ${D.venues.length} arenas`);
+    set('d-empty', shortM(v.empty));
+    set('d-empty-l', `empty seats over ${v.n_all} home games`);
+    const per = Math.round(v.med * lift / 10) * 10;
+    set('d-sat', '+' + fmt(per));
+    set('d-sat-l', v.wk ? `fans per weeknight game moved to Saturday. ${v.team} played ${v.wk} of ${v.n_all} home games Monday–Thursday.` : `fans per game moved; ${v.team} played no Monday–Thursday home games.`);
+    const cf = confFill[v.conf], gap = Math.round((cf * v.cap - v.avg) / 10) * 10;
+    set('d-conf', gap > 0 ? '+' + fmt(gap) : 'Already above');
+    set('d-conf-l', gap > 0 ? `fans per game to reach the ${v.conf} average of ${pctf(cf)} full` : `the ${v.conf} average of ${pctf(cf)} full, by ${fmt(-gap)} fans a game`);
+  };
+  sel.value = String((D.venues.find(v => v.team === 'Purdue') || vs[0]).id);
+  sel.addEventListener('change', show);
+  show();
+}
+
 fetch('seats.json').then(r => r.json()).then(D => {
-  drawBars(D); drawTable(D);
+  drawBars(D); drawTable(D); drawDecide(D);
   const ro = new ResizeObserver(() => drawField(D)); ro.observe(document.getElementById('fieldsvg'));
   let lastW = 0; const rg = new ResizeObserver(() => { const w = document.getElementById('grid').clientWidth; if (Math.abs(w - lastW) > 40) { lastW = w; drawGrid(D); } });
   rg.observe(document.getElementById('grid'));
