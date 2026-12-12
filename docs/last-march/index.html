@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Last March</title>
 <meta name="claude:search" content="A data story about Iowa women's basketball crowds before and after Caitlin Clark. A Minard-style flow map draws a gold ribbon for each 2023–24 road crowd and a black ribbon for the same arena in 2025–26, followed by arena-by-arena comparisons and Iowa's sold-out home attendance. Also known as a flow map, attendance analysis, or NCAA women's basketball visualization.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Last March">
+<meta property="og:description" content="Two years after Caitlin Clark, Iowa's road crowds fell 46% at the same nine arenas, while the hosts' own crowds fell 4%. Iowa's home crowd never left. A Minard-style map.">
+<meta property="og:url" content="https://woo-elliot.github.io/ncaa-wbb-viz/last-march/">
+<meta property="og:image" content="https://woo-elliot.github.io/ncaa-wbb-viz/last-march/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Two years after Caitlin Clark, Iowa's road crowds fell 46% at the same nine arenas, while the hosts' own crowds fell 4%. Iowa's home crowd never left. A Minard-style map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -20,8 +28,8 @@ h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
 h2{font-size:clamp(26px,3.4vw,38px);max-width:30ch}
 p{max-width:68ch;margin:.6em 0}
 .dek{font-size:18px;color:var(--mute);margin-top:14px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin:26px 0 8px;border-top:2px solid var(--ink);padding-top:16px}
-.fig b{display:block;font:700 clamp(30px,4vw,44px)/1 "Barlow Condensed",sans-serif}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 32px;margin:26px 0 8px;border-top:2px solid var(--ink);padding-top:16px}
+.fig b{display:block;font:700 clamp(28px,3.6vw,44px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
 .fig span{color:var(--mute);font-size:15px}
 .arrow{color:var(--mute);font-weight:600}
 #map{position:relative;margin-top:18px}
@@ -62,6 +70,10 @@ p{max-width:68ch;margin:.6em 0}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .by{font-size:14px;color:var(--mute);margin:0 0 14px}
+.next{display:block;border-top:6px solid var(--c);padding-top:14px;margin-bottom:28px;color:var(--ink);text-decoration:none;max-width:560px}
+.next small{display:block;color:var(--mute);font-size:14px}
+.next b{font:700 clamp(24px,3vw,32px)/1.1 "Barlow Condensed",sans-serif}
+.next:hover b,.next:focus-visible b{text-decoration:underline}
 .foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
 .foot p{max-width:90ch}
 @media(max-width:560px){.lab .n{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.6em}.axis{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.6em}}
@@ -77,7 +89,7 @@ p{max-width:68ch;margin:.6em 0}
   <div class="figs">
    <div class="fig"><b>113,438 <span class="arrow">→</span> 60,808</b><span>fans at the same nine road arenas, 2023–24 vs 2025–26 (−46%)</span></div>
    <div class="fig"><b>14,998 <span class="arrow">→</span> 14,996</b><span>Iowa's average home crowd. Carver-Hawkeye seats 15,056: full both seasons</span></div>
-   <div class="fig"><b>6,163</b><span>Iowa's average home crowd in 2018–19, before Clark arrived</span></div>
+   <div class="fig"><b>−4%</b><span>change in those nine hosts' own usual crowds over the same two years: the drop is Iowa's, not the sport's</span></div>
   </div>
   <div id="map" aria-label="Flow map of Iowa road crowds">
    <svg id="mapsvg" role="img" aria-label="Ribbons from Iowa City to eleven road arenas; gold width is the 2023–24 crowd, black width the 2025–26 crowd at the same arena."></svg>
@@ -122,6 +134,7 @@ p{max-width:68ch;margin:.6em 0}
 
 <footer class="band foot">
  <div class="wrap">
+  <a class="next" href="../empty-seats/" style="--c:#e8590c"><small>Next story</small><b>27 Million Empty Seats: how full is every Division I arena? →</b></a>
   <p><b>Method.</b> Attendance as reported in ESPN game records (NCAA Women's Basketball Data Files 2026, via SportsDataverse). Regular-season games only; neutral-site games excluded. A host's "typical crowd" is the median attendance of its home games that season, excluding the Iowa game. Ohio State and Minnesota were not on Iowa's 2025–26 road schedule, so they show 2023–24 only. 2020–21 attendance was limited by COVID-19.</p>
   <p><b>Form.</b> After Charles Minard's 1869 map of Napoleon's Russian campaign, where the width of a band is the number of people: light for the advance, black for the retreat.</p>
  </div>

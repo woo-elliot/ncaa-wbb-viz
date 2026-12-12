@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>27 Million Empty Seats</title>
 <meta name="claude:search" content="A data story on empty seats in NCAA women's college basketball arenas in 2025–26. Every arena is drawn as a ring sized by its capacity with an orange core sized by its average crowd, in one packed-bubble field and in small multiples by conference, followed by rankings of the fullest and emptiest arenas and a scheduling check. Also known as a packed bubble chart, attendance analysis, or capacity utilization study.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="27 Million Empty Seats">
+<meta property="og:description" content="Women's college basketball sold 8.9M of 36.4M arena seats in 2025–26. Every Division I arena drawn by how full it was, the schools that sell out, and a scheduling myth.">
+<meta property="og:url" content="https://woo-elliot.github.io/ncaa-wbb-viz/empty-seats/">
+<meta property="og:image" content="https://woo-elliot.github.io/ncaa-wbb-viz/empty-seats/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Women's college basketball sold 8.9M of 36.4M arena seats in 2025–26. Every Division I arena drawn by how full it was, the schools that sell out, and a scheduling myth.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +69,10 @@ p{max-width:68ch;margin:.6em 0}
 .moves h3{border-top:2px solid var(--fan);padding-top:10px}
 .moves p{color:var(--ink);font-size:16px}
 .purdue{margin-top:24px;font-size:17px}
+.next{display:block;border-top:6px solid var(--c);padding-top:14px;margin-bottom:28px;color:var(--ink);text-decoration:none;max-width:560px}
+.next small{display:block;color:var(--mute);font-size:14px}
+.next b{font:700 clamp(24px,3vw,32px)/1.1 "Barlow Condensed",sans-serif}
+.next:hover b,.next:focus-visible b{text-decoration:underline}
 .foot{border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
 .foot p{max-width:90ch}
 @media(prefers-reduced-motion:reduce){.tip{transition:none}}
@@ -136,6 +148,7 @@ p{max-width:68ch;margin:.6em 0}
 
 <footer class="band foot">
  <div class="wrap">
+  <a class="next" href="../last-march/" style="--c:#ffcd00"><small>Next story</small><b>The Last March: did Iowa's crowds outlast Caitlin Clark? →</b></a>
   <p><b>Method.</b> NCAA Women's Basketball Data Files 2026 (ESPN game records via SportsDataverse). 2025–26 regular-season home games with reported attendance; neutral sites excluded. Capacity is each venue's largest listed capacity, since ESPN stopped listing capacity after 2022–23. A game's fill is capped at 100%. Attendance is as reported by schools, and reporting practices vary. Arenas shown host five or more home games; a team's main arena only.</p>
  </div>
 </footer>
